@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fizzy Smash</title>
+<title>Smash and Paws</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f0955f">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fizzy Smash"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Smash and Paws"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonts/lilita.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-600.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light;--teal:#f0955f;--deep:#2b1145;--cream:#fff;--red:#dc1f45;--sun:#ffc928;--ink:#2b1145;--plum:#6a35c9;--soft:#e9def9}
@@ -108,7 +108,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
 #told{min-height:1.4em;color:#0b6a3c;font-weight:800}
 </style>
 <div class="veil" id="start"><div class="card">
-  <canvas id="logo" width="1290" height="642" aria-hidden="true"></canvas><h1 class="sr">Fizzy Smash</h1>
+  <canvas id="logo" width="1290" height="642" aria-hidden="true"></canvas><h1 class="sr">Smash and Paws</h1>
   <p class="lead">Smash the prizes. Never hit a cat.</p>
   <div id="where"></div>
   <button class="go" id="play">Play</button>
@@ -521,8 +521,9 @@ function logo(){                                    // title sign: what you thro
   const g=$('logo').getContext('2d');g.setTransform(3,0,0,3,0,0);backdrop(g,430,214);
   const at=(x,y,a,z,f)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(z,z);f();g.restore()};
   at(62,84,-.16,1.02,()=>item(g,'vase'));at(368,82,.14,1.1,()=>item(g,'trophy'));at(136,106,-.34,.5,()=>bottle(g,false,save.soda));at(296,66,.1,.86,()=>item(g,'jackpot',.05));at(214,112,0,1.12,()=>kitty(g,'sit',COAT[0],1,1,[0,.3]));
-  g.textAlign='center';g.lineJoin='round';g.font='400 74px "Lilita One",sans-serif';const word='Fizzy Smash',w=[...word].map(l=>g.measureText(l).width*(l===' '?.7:1)),all=w.reduce((a,b)=>a+b),k=Math.min(1,396/all);let x=215-all*k/2;const spot=[...word].map((l,i)=>{const o=[l,x+w[i]*k/2,170+Math.abs(i-5)*1.5+(i%2?-3:3),(i%2?1:-1)*.05];x+=w[i]*k;return o});
-  for(const[lw,dy,f]of[[19,6,INK],[19,0,INK],[9,0,'#fff'],[0,0,0]])spot.forEach(([l,x,y,a],i)=>{g.save();g.translate(x,y+dy);g.rotate(a);g.scale(k,k);if(lw){g.lineWidth=lw;g.strokeStyle=f;g.strokeText(l,0,24)}else{g.fillStyle=i<5?'#ffc200':'#ff2e55';g.fillText(l,0,24)}g.restore()})}
+  /* the name: two big words with a small "and" between them */
+  g.textAlign='center';g.lineJoin='round';g.font='400 74px "Lilita One",sans-serif';const word=[...'Smash and Paws'],size=i=>i>4&&i<10?.56:1,w=word.map((l,i)=>g.measureText(l).width*size(i)*(l===' '?.8:1)),all=w.reduce((a,b)=>a+b),k=Math.min(1,392/all);let x=215-all*k/2;const spot=word.map((l,i)=>{const o=[l,x+w[i]*k/2,170+Math.abs(i-6.5)*1.1+(i%2?-3:3),(i%2?1:-1)*.05,k*size(i)];x+=w[i]*k;return o});
+  for(const[lw,dy,f]of[[19,6,INK],[19,0,INK],[9,0,'#fff'],[0,0,0]])spot.forEach(([l,x,y,a,z],i)=>{g.save();g.translate(x,y+dy);g.rotate(a);g.scale(z,z);if(lw){g.lineWidth=lw;g.strokeStyle=f;g.strokeText(l,0,24)}else{g.fillStyle=i<5?'#ff2e55':i<10?'#6a35c9':'#ffc200';g.fillText(l,0,24)}g.restore()})}
 function drawPic(k){const g=$('pic').getContext('2d');g.setTransform(3,0,0,3,0,0);backdrop(g,320,124);g.translate(160,66);
   if(k==='wet'){g.translate(0,42);kitty(g,'sit',COAT[G.own?0:3],1,G.own?2:0,[0,.5]);towel(g)}
   else if(k==='cat'){g.translate(0,44);kitty(g,'jump',COAT[2],1,0,[1,0],1)}
