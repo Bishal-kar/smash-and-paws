@@ -635,7 +635,7 @@ shards(o.x,o.y,K.bits,how==='burst'?9:15,o.k==='trophy'?1.4:1);play(K.snd);
   if(K.bad&&how==='hand'){G.sticky=true;G.tro=0;say(o.x,o.y+34,'Broken! Your next throw is slow','#ffd23f',24)}
   if(o.k==='jackpot'){G.triple++;G.slow=.15;G.shake=1.2;const ly=o.y>330?200:430;say(W/2,ly,'Jackpot!','#ffd23f',56);say(W/2,ly+44,'Your next throw sends 3 bottles','#fff',24);shards(o.x,o.y,K.bits,30,1.5)}
   if(o.k==='trophy'){if(!G.daily)G.cups++;G.slow=.22;G.shake=2.8;G.punch=1;buzz(45);shards(o.x,o.y,K.bits,34,1.9);play('burst');const ly=o.y>390?270:o.y>290?150:440;
-    if(!G.daily){const n=G.cups;if(n>3){G.cups=0;G.hands=HELP;tally('two');play('ignite')}G.tip={n,t:0,l:n>3?2.8:n>2?2.6:1.6,y:clamp(ly<300?ly+210:ly-200,ROWS[0].y+20,CTR-150)}}
+    if(!G.daily){const n=G.cups;if(n>3){G.cups=0;G.hands=HELP;tally('two');play('ignite')}if(n>2)G.tip={n,t:0,l:1.6,y:clamp(ly<300?ly+210:ly-200,ROWS[0].y+20,CTR-150)}}
     else if(how!=='burst'&&!G.fire){                     // two trophies without a miss in between light the next throw
       if(++G.tro>1){G.tro=0;G.fire=1;G.sticky=false;play('ignite');say(W/2,ly,'Fire power!','#ffd23f',56);say(W/2,ly+44,'Your next throw cannot miss','#fff',24)}
       else{pick(ROWS).queue.unshift({k:'trophy'});if(G.daily)say(W/2,ly,'One more trophy for fire power!','#ffd23f',24)}}}
