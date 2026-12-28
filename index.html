@@ -571,6 +571,7 @@ SND.win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,f*.995,.3,.16,'triangle',i*
 SND.splash=()=>{hiss(5600,.18,.4,'highpass');hiss(600,.25,.5,'lowpass')};
 
 /* ---------- state ---------- */
+const DESK=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const G={mode:'start',t:0,lv:0,score:0,got:0,base:0,bottles:14,fizz:0,things:[],bits:[],words:[],fly:[],shots:[],aim:{x:500,y:330},hand:{x:900,y:640},pull:0,cool:0,slow:0,shake:0,over:0,flood:0,earned:0,left:90,wait:0,climb:[],pts:[],thrown:0,retry:0,triple:0,shine:0,tro:0,fire:0,blaze:0,trails:[],hands:0,hin:0,cups:0,added:0};
 window.fizzy=G; // lets you inspect or tweak the game from the browser console
 const mult=()=>Math.min(5,1+Math.floor(G.fizz/25)), L=()=>G.daily?G.dl:LEVELS[G.lv];
@@ -938,6 +939,7 @@ function draw(){
     c.globalAlpha=G.dim;for(const o of G.things)if(o.k==='cat'){const y=o.gy??ROWS[o.row].y,up=o.pz||(o.pose==='hop'&&o.h>=0);if(o.pose==='sleep'){c.fillStyle='#fff';c.font='400 22px "Lilita One",sans-serif';c.fillText('z',o.x-46,o.y-22)}else{const x=o.x+(up||o.pose==='walk'?(o.dir||1)*25:0),e=y-(up||o.pose==='walk'?42:48.5);for(const k of up||o.pose==='walk'?[-11,11]:[-12.6,12.6]){oval(c,x+k,e,7,8,'#d8f57a');oval(c,x+k,e,3.6,6.4,INK);circ(c,x+k-1.6,e-2.6,1.8,'#fff')}}}else if(o.k==='jackpot'){c.save();c.translate(o.x,o.y);item(c,'jackpot',G.t);c.restore()}c.globalAlpha=1}
   if(live&&Math.abs(G.wind)>.08){const w=G.wind,d=Math.sign(w);c.lineCap='round';if(!calm)for(let i=0;i<12;i++){const L0=W+240,x=((i*173+G.t*420*d)%L0+L0)%L0-120,y=130+(i*67)%(CTR-190);c.strokeStyle=`rgb(255 255 255/${.5*Math.abs(w)})`;c.lineWidth=5;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+d*40,y-11,x+d*88,y);c.stroke()}}
   if(live&&G.air)windSign();
+  if(live&&G.mode==='play'&&(G.lv>0||G.daily)&&(G.mouse??DESK)){const p=point();circ(c,p.x,p.y,10.5,INK);circ(c,p.x,p.y,7.5,'#fff')}   // desktop only: the mouse arrow is hidden over the game, so this shows where the bottle goes
   if(live&&G.coach){const o=G.coach,x=o.x+vel(o.row)*flight(from(),o),y=o.y,p=calm?0:Math.sin(G.t*6);c.lineWidth=6;c.strokeStyle='#ffd23f';c.beginPath();c.arc(x,y,48+p*5,0,TAU);c.stroke();const tx=clamp(x,84,W-84);box(c,tx-74,y-104-p*3,148,38,19,'#fff');c.fillStyle=INK;c.font='800 19px Nunito,sans-serif';c.textAlign='center';c.fillText('Tap the ring!',tx,y-79-p*3)}
   for(const q of G.orbs)if(q.t>0){const e=q.t*q.t,gx=W*clamp(G.got/L().goal,.04,.96),gy=(G.gt||80)-8;circ(c,q.x+(gx-q.x)*e,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30,6*(1-e*.4),'#8fe0b0');circ(c,q.x+(gx-q.x)*e-1.5,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30-1.5,2.4,'#fff')}
   if(live){stars(vh);inferno(vh);if(!G.daily&&G.low){const q=G.low,side=q.x+q.w+170<W-190,x=side?q.x+q.w+12:q.x,y=side?q.y+q.h/2:q.y-19,hot=G.cups===3;handPic||(handPic=sheet(124,148),icon(handPic.getContext('2d'),'hand2'));box(c,x,y-16,152,32,16,hot?'#ffd23f':'rgb(43 17 69/.88)');for(let i=0;i<4;i++){c.save();c.globalAlpha=i<G.cups?1:.28;c.translate(x+17+i*26,y);const k=.31*(hot&&i===3&&!calm?1+.2*Math.sin(G.t*8):1);c.scale(k,k);item(c,'trophy');c.restore()}c.fillStyle=hot?INK:'#fff';c.fillRect(x+110,y-4,9,2.6);c.fillRect(x+110,y+1.6,9,2.6);c.drawImage(handPic,x+121,y-16,27,32)}}
@@ -959,6 +961,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();wake();G.aim=at(e);G.la
 cv.addEventListener('pointermove',e=>{G.aim=at(e);G.mouse=e.pointerType==='mouse'});
 cv.addEventListener('pointerup',e=>{if(!G.hold)return;G.aim=at(e);G.hold=false;toss()});
 cv.addEventListener('pointercancel',()=>G.hold=false);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==cv){G.aim=at(e);G.mouse=true}});   // the dot is already under the mouse when a card closes
 for(const n of['contextmenu','gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault());   // no long-press menu, pinch or double-tap zoom
 for(const n of['touchend','click'])document.addEventListener(n,()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},{passive:true});   // iPhones silence a page after a call or app switch
 const pauseIt=()=>{if(G.mode==='play'){G.mode='pause';G.hold=false;$('restart').hidden=!G.daily;const t=save.run.tries;$('pinfo').textContent=G.daily?G.daily.t:`Level ${G.lv+1}: ${t>1?t+' tries left':'last try'}`;kit('d2');show();$('resume').focus()}},go=()=>{if(G.mode==='pause'){if(!G.daily)useKit();G.mode='play';show()}};
@@ -985,7 +988,7 @@ addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener
 paint();level(0);G.aim={x:W/2,y:330};guide();logo();menu();document.fonts&&document.fonts.load('400 74px "Lilita One"').catch(()=>{}).then(()=>document.fonts.ready).then(()=>{guide();shop();logo()});show();requestAnimationFrame(loop);
 }
 </script>
-<script>(()=>{const V='94a90fa08c';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
+<script>(()=>{const V='2d62f1c9d9';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
 const go=()=>{if(!next||!free())return;const u=new URL(location.href);if(u.searchParams.get('v')===next)return;u.searchParams.set('v',next);location.replace(u)};
 const ask=()=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();next=/^[0-9a-f]{10}$/.test(t)&&t!==V?t:'';go()}).catch(()=>{});
 if(location.protocol!=='file:'){ask();addEventListener('pageshow',e=>e.persisted&&ask());document.addEventListener('visibilitychange',()=>document.hidden||ask());setInterval(ask,300000);setInterval(go,5000)}})()</script>
