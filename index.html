@@ -202,7 +202,7 @@ body[data-look="2"] :is(#hud>div,#goal),body[data-look="3"] :is(#hud>div,#goal){
   <dt>Rainbow can</dt><dd>From level 15, on the top shelf. Hit it, and lightning hits the 6 nearest prizes.</dd>
   <dt>Royal bell</dt><dd>From level 16. The cats eat for 12 seconds. You also get 3 bottles and 5 seconds.</dd>
   <dt>Treasure chest</dt><dd>At level 17, and again from level 20. Hit it 3 times to open it. You get 300 points and 15 coins. At levels 24 and 25 it has a shield, so it needs 4 hits. You also get 2 bottles for it.</dd>
-  <dt>Giant snowball</dt><dd>At levels 17, 23, 24 and 25, the treasure chest gives you one. Throw it anywhere. It hits the 6 best prizes and never a cat.</dd></dl></section>
+  <dt>Giant snowball and power ball</dt><dd>The treasure chest gives you a snowball at level 17, and a power ball from level 20. Throw it anywhere. It hits the 6 best prizes and never a cat.</dd></dl></section>
   <section><h3>The Fizz bar</h3><dl>
   <dt>Fill it</dt><dd>Hits fill the bar. Misses take some fizz away.</dd>
   <dt>More points</dt><dd>The fuller the bar, the more points you get: up to 4 times as many. The flying star always gives 200.</dd>
@@ -318,14 +318,14 @@ const LEVELS=[
   {speed:124,gap:[144,198],time:31,cats:4,climb:2,goal:6000,bottles:12,n:'The big snowfall',news:'<b>The big test: only 2 tries!</b> Rainbow and freeze are open. The treasure gives you a giant snowball.',ic:'snow',snow:1,ch:[12,16],f:['jack','chase','crack','wave','wind','chest','rcan','rbell']},
   {speed:116,gap:[146,200],time:33,cats:3,climb:2,goal:4900,bottles:11,n:'Bubble party',news:'Bubbles give double points. <b>2 new helpers are open!</b>',ic:'bubble',f:['jack','chase','jerk','bubble','rcan','rbell']},
   {speed:118,gap:[146,200],time:33,cats:3,climb:2,goal:4800,bottles:12,n:'Now you see it',news:'Prizes fade away, then come back. Remember them!',ic:'ghost',f:['jack','chase','crack','ghost','rcan','rbell']},
-  {speed:122,gap:[148,202],time:32,cats:3,climb:2,goal:3900,bottles:13,n:'Treasure hunt',news:'The treasure chest is back. Open it for 300 points and 15 coins.',ic:'chest',ch:[11,15],f:['jack','chase','crack','dome','switch','chest','rcan','rbell']},
-  {speed:124,gap:[148,204],time:32,cats:3,climb:2,goal:4600,bottles:13,n:'Hot and dangerous',news:'Bombs take 5 seconds from you! <b>Only 1 helper from here.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','jerk','bomb','chest','rcan','rbell']},
-  {speed:122,gap:[148,204],time:33,cats:3,climb:2,goal:4100,bottles:14,n:'Slippery ice',news:'The shelves slide both ways. After this, the hardest climb begins!',ic:'slide',ch:[9,13],f:['jack','chase','dome','slide','chest','rcan','rbell']},
-  {speed:128,gap:[150,206],time:30,cats:4,climb:2,goal:5800,bottles:12,n:'City of tricks',news:'New tricks every few seconds! The treasure gives you a giant snowball again.',ic:'mix',snow:1,mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','mix','bomb','chest','rcan','rbell']},
+  {speed:122,gap:[148,202],time:32,cats:3,climb:2,goal:4500,bottles:13,snow:1,n:'Treasure hunt',news:'Open the treasure to win a <b>power ball!</b> It hits 6 big prizes at once.',ic:'chest',ch:[11,15],f:['jack','chase','crack','dome','switch','chest','rcan','rbell']},
+  {speed:124,gap:[148,204],time:32,cats:3,climb:2,goal:5000,bottles:13,snow:1,n:'Hot and dangerous',news:'Bombs take 5 seconds from you! <b>Only 1 helper from here.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','jerk','bomb','chest','rcan','rbell']},
+  {speed:122,gap:[148,204],time:33,cats:3,climb:2,goal:4400,bottles:14,snow:1,n:'Slippery ice',news:'The shelves slide both ways. After this, the hardest climb begins!',ic:'slide',ch:[9,13],f:['jack','chase','dome','slide','chest','rcan','rbell']},
+  {speed:128,gap:[150,206],time:30,cats:4,climb:2,goal:5800,bottles:12,n:'City of tricks',news:'New tricks every few seconds! Open the treasure to win a power ball.',ic:'mix',snow:1,mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','mix','bomb','chest','rcan','rbell']},
   {speed:130,gap:[150,206],time:28,cats:4,climb:2,goal:7700,bottles:10,n:'The treasure hall',news:'<b>Careful! Cats can jump at your bottles now.</b> Shielded treasure needs 4 hits.',ic:'chest',snow:1,ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
   {speed:132,gap:[152,208],time:30,cats:4,climb:2,goal:8000,bottles:13,n:'The cat king',snow:1,news:'The last and hardest level. Beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
 /* wide screens show more prizes at once, so the goal is a little higher there */
-const WIDE=[0,0,0,0,0,0,0,0,0,1200,1250,1000,1400,1400,3000,3800,7600,5400,5700,4400,4800,3600,7300,8700,8800];
+const WIDE=[0,0,0,0,0,0,0,0,0,1200,1250,1000,1400,1400,3000,3800,7600,5400,5700,5500,6000,3900,7300,8700,8800];
 const TRY=n=>n>15?2:3;   // tries at a level: 3, and only 2 from level 17
 const LIFE=n=>n<22?0:[1000,1500,2000][n-22]*2**(save.run.more|0);   // from level 23 you can buy one more try, and each one costs double
 const END=LEVELS.length-1, CPS=[0,4,8,12,14,16,17,21], CP=n=>Math.max(...CPS.filter(c=>c<=n));   // checkpoints: levels 1, 5, 9, 13, 15, 17, 18 and 22
@@ -1032,7 +1032,7 @@ shards(o.x,o.y,K.bits,how==='burst'?9:15,o.k==='trophy'?1.4:1);play(K.snd);
   if(o.k==='vase'&&how!=='burst'&&++G.pots>2){G.pots=0;ignite(o.y>390?270:o.y>290?150:420,'3 purple pots hit!')}
   if(o.k==='bell'||o.k==='rbell')dinner(o,o.k==='rbell');
   if(o.k==='rcan'){tally('rcan');if(how!=='burst'){G.slow=.16;G.shake=1.4;const ly=o.y>390?270:o.y>290?150:420;say(W/2,ly,'Rainbow can!','#ffd23f',52);zap(o.x,o.y,6)}}
-  if(o.k==='chest'){tally('chest');save.coins+=15;keep();G.slow=.2;G.shake=2;buzz(45);shards(o.x,o.y,K.bits,44,2);const ly=o.y>390?270:o.y>290?150:430;say(W/2,ly,'Treasure!','#ffd23f',52);if(o.rich)G.bottles+=2;say(W/2,ly+42,o.rich?'+15 coins, +2 bottles':'+15 coins','#8ff0b5',26);if(L().snow){G.snow++;say(W/2,ly+76,'Throw the giant snowball!','#8fe0ff',28)}}
+  if(o.k==='chest'){tally('chest');save.coins+=15;keep();G.slow=.2;G.shake=2;buzz(45);shards(o.x,o.y,K.bits,44,2);const ly=o.y>390?270:o.y>290?150:430;say(W/2,ly,'Treasure!','#ffd23f',52);if(o.rich)G.bottles+=2;say(W/2,ly+42,o.rich?'+15 coins, +2 bottles':'+15 coins','#8ff0b5',26);if(L().snow){G.snow++;say(W/2,ly+76,power()?'Throw the power ball!':'Throw the giant snowball!',power()?'#ff9df2':'#8fe0ff',28)}}
   if(K.fly&&how!=='burst')G.fly.push({k:o.k,x:o.x,y:o.y,vx:(o.x<W/2?1:-1)*rnd(420,560),vy:-80,a:0,w:12,l:1.1,hits:1});
 }
 /* rainbow lightning: jumps to the nearest prizes and hits them all. It never touches a cat, a bomb or anything broken */
@@ -1051,8 +1051,8 @@ function dinnerOver(){for(const k of G.eat)ROWS[k.row].queue.push({k:'cat',pose:
 function land(s){                                   // a thrown bottle reaches the wall
   const x=s.x1,y=s.y1,b=SODA[save.soda];shards(x,y,[...b,'#fff','#d9f4ff'],14,.8);blot(x,y,b[0],rnd(26,34));play('splash');if(G.mode!=='play')return;
   if(s.snow){                                       // bursts, and six small ones fly to the most valuable prizes
-    G.shake=1.6;G.slow=.12;buzz(40);play('freeze');shards(x,y,['#fff','#dcebff','#a9c6f2'],40,1.5);for(let i=0;i<4;i++)blot(x+rnd(-26,26),y+rnd(-20,20),'#fff',rnd(20,34));const go=G.things.filter(o=>!o.dead&&prize(o)).sort((p,q)=>KIND[q.k].pts*(q.s||q.bub?2:1)-KIND[p.k].pts*(p.s||p.bub?2:1)).slice(0,6);
-    go.forEach((o,i)=>G.balls.push({x0:x,y0:y,o,t:-i*.12}));say(W/2,y>390?270:420,`Snowball! ${plural(go.length,'hit')}`,'#8fe0ff',50);return}
+    G.shake=1.6;G.slow=.12;buzz(40);play(power()?'zap':'freeze');shards(x,y,power()?['#ffd23f','#ff6be6','#8ff0ff','#a22cf0']:['#fff','#dcebff','#a9c6f2'],40,1.5);for(let i=0;i<4;i++)blot(x+rnd(-26,26),y+rnd(-20,20),power()?(i%2?'#ff8af0':'#ffd23f'):'#fff',rnd(20,34));const go=G.things.filter(o=>!o.dead&&prize(o)).sort((p,q)=>KIND[q.k].pts*(q.s||q.bub?2:1)-KIND[p.k].pts*(p.s||p.bub?2:1)).slice(0,6);
+    go.forEach((o,i)=>G.balls.push({x0:x,y0:y,o,t:-i*.12}));say(W/2,y>390?270:420,`${power()?'Power ball':'Snowball'}! ${plural(go.length,'hit')}`,power()?'#ff9df2':'#8fe0ff',50);return}
   if(s.zap){say(W/2,y>390?270:420,'Rainbow throw!','#ffd23f',48);G.shake=1.4;zap(x,y,s.zap);return}
   const near=o=>Math.hypot(o.x-x,o.y-y);
   const shield=s.guard&&G.things.some(o=>KIND[o.k].pts>=50&&near(o)<o.r+13);   // a trophy, purple pot or jackpot beside the cat takes the hit
@@ -1268,7 +1268,7 @@ function step(dt,real){
   for(const s of G.shots){if(s.o&&!s.o.dead){s.x1=s.o.x;s.y1=s.o.y}s.t+=dt/s.d;
     if(steal()&&!s.guard&&!s.safe&&s.t>.6&&s.t<1&&G.mode==='play'){const[x,y]=arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},s.t);if(G.things.some(o=>o.k==='cat'&&!o.wake&&(o.pz||(o.pose==='hop'&&o.h>=0))&&Math.hypot(o.x-x,o.y-y)<30)){s.x1=x;s.y1=y;s.t=1}} // a leaping cat can meet the bottle in the air
     if(s.t>=1){s.dead=1;land(s)}}G.shots=G.shots.filter(s=>!s.dead);
-  for(const b of G.balls){b.t+=dt/.3;if(b.t>=1){b.dead=1;if(!b.o.dead&&G.mode==='play'){b.o.dome=0;shards(b.o.x,b.o.y,['#fff','#dcebff'],10);G.hush=1;smash(b.o,'snow');G.hush=0}}}if(G.balls.length)G.balls=G.balls.filter(b=>!b.dead);G.drift=(G.drift||0)+G.wind*dt*150;
+  for(const b of G.balls){b.t+=dt/.3;if(b.t>=1){b.dead=1;if(!b.o.dead&&G.mode==='play'){b.o.dome=0;shards(b.o.x,b.o.y,power()?['#ffd23f','#ff8af0']:['#fff','#dcebff'],10);G.hush=1;smash(b.o,'snow');G.hush=0}}}if(G.balls.length)G.balls=G.balls.filter(b=>!b.dead);G.drift=(G.drift||0)+G.wind*dt*150;
   for(const f of G.fly){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.hits?420:1300)*dt;f.a+=f.w*dt;f.l-=dt;if(f.hits&&G.mode==='play')for(const o of G.things)if(!o.dead&&o.k!=='cat'&&Math.hypot(o.x-f.x,o.y-f.y)<o.r+24)smash(o,'chain')}
   if(G.mode==='play'){if(G.got>=l.goal&&G.daily&&G.daily.endless)nextRound();else if(G.got>=l.goal){say(W/2,430,G.daily?'Challenge done!':G.lv===END?'You did it!':'Level done!','#fff',50);finish('clear');for(let i=0;i<4;i++)shards(rnd(40,W-40),rnd(120,400),['#ffd23f','#ff5a72','#8fe0b0','#fff'],22,1.3)}
     else if(G.left<=0&&!G.shots.length)finish('time');
@@ -1288,7 +1288,7 @@ function step(dt,real){
 
 /* ---------- draw ---------- */
 function bottle(g,slow,tint=save.soda){       // slow: the grey bottle you get after a faulty plate
-  if(slow==='snow'){snowball(g,0,-70,56);return}
+  if(slow==='snow'){ball(g,0,-70,56);return}
   const gold=LOOK>1;const[a,b]=slow==='fire'?['#ffe25a','#ff5a1f']:slow==='rain'?['#ff5f94','#5f6bff']:slow?['#a9bac2','#5f7681']:SODA[tint],f=G.fizz/100,shape=()=>{g.beginPath();g.moveTo(-31,20);g.quadraticCurveTo(-31,34,-18,34);g.lineTo(18,34);g.quadraticCurveTo(31,34,31,20);g.lineTo(31,-84);g.bezierCurveTo(31,-114,10,-112,10,-136);g.lineTo(10,-172);g.lineTo(-10,-172);g.lineTo(-10,-136);g.bezierCurveTo(-10,-112,-31,-114,-31,-84);g.closePath()};
   g.lineJoin='round';for(const[w,f]of gold?[[17,INK],[12,'#ffcf3f'],[4,'#fff6c8']]:[[13,INK],[7.5,'#fff']]){shape();g.lineWidth=w;g.strokeStyle=f;g.stroke();g.lineWidth=w-3;g.beginPath();g.roundRect(-13,-188,26,18,4);g.stroke()}
   shape();g.fillStyle='#d9f4ff';g.fill();g.save();shape();g.clip();
@@ -1313,9 +1313,21 @@ function ballPic(){                                  // drawn once: 1 unit of ra
   for(const[a,d,z]of[[.35,121,10],[.75,130,7],[1.15,122,9],[1.75,126,7],[2.5,123,8]]){const x=Math.cos(a)*d,y=Math.sin(a)*d;circ(g,x,y,z+5,INK)}for(const[a,d,z]of[[.35,121,10],[.75,130,7],[1.15,122,9],[1.75,126,7],[2.5,123,8]]){const x=Math.cos(a)*d,y=Math.sin(a)*d;circ(g,x,y,z,'#fff');circ(g,x+z*.25,y+z*.3,z*.55,'#bdd5f6')}   // crumbs falling off
   for(const[x,y,z]of[[-52,-52,17],[-20,-82,8],[48,-62,9]])star(g,x,y,z,0,'#fff')
   return e}
+const power=()=>G.lv!==16;   // which ball the treasure gives here
+function powerPic(){                                 // drawn once: a violet ball of star light
+  const e=sheet(320,320),g=ctx(e),R=seeded(19.7);g.translate(160,160);circ(g,0,0,116,INK);circ(g,0,0,106,'#fff');circ(g,0,0,100,'#4b12b8');g.save();g.beginPath();g.arc(0,0,100,0,TAU);g.clip();
+  const q=g.createRadialGradient(-26,-30,6,0,0,112);q.addColorStop(0,'#ffd0ff');q.addColorStop(.3,'#ff6be6');q.addColorStop(.62,'#a22cf0');q.addColorStop(1,'#3d0f9e');g.fillStyle=q;g.fillRect(-110,-110,220,220);
+  g.lineCap='round';for(let i=0;i<5;i++){g.save();g.rotate(i*TAU/5);g.strokeStyle=i%2?'rgb(255 190 255/.6)':'rgb(110 235 255/.7)';g.lineWidth=11;g.beginPath();g.moveTo(34,0);g.bezierCurveTo(62,8,86,36,82,70);g.stroke();g.restore()}
+  for(let i=0;i<34;i++){const a=R(i)*TAU,d=40+R(i+50)*56;circ(g,Math.cos(a)*d,Math.sin(a)*d,1.2+R(i+90)*2.6,'rgb(255 255 255/.9)')}g.restore();
+  oval(g,-46,-58,24,12,'rgb(255 255 255/.75)',-.7);return e}
+function powerball(g,x,y,q){const e=SK.power||(SK.power=powerPic()),t=calm?0:G.t,w=q*3.2;g.save();g.translate(x,y);
+  const h=g.createRadialGradient(0,0,q*.8,0,0,q*1.75);h.addColorStop(0,`rgb(255 120 240/${.6+.2*Math.sin(t*7)})`);h.addColorStop(1,'rgb(190 70 255/0)');g.fillStyle=h;g.beginPath();g.arc(0,0,q*1.75,0,TAU);g.fill();
+  g.save();g.rotate(t*2.4);g.drawImage(e,-w/2,-w/2,w,w);g.restore();const k=q*(.56+.05*Math.sin(t*9));star(g,0,0,k*1.28,-Math.PI/2,INK);star(g,0,0,k,-Math.PI/2,'#ffd23f');star(g,0,0,k*.5,-Math.PI/2,'#fff6c8');
+  if(q>30)for(let i=0;i<4;i++){const a=t*3+i*TAU/4;star(g,Math.cos(a)*q*1.35,Math.sin(a)*q*1.35,q*.26,a,INK);star(g,Math.cos(a)*q*1.35,Math.sin(a)*q*1.35,q*.18,a,i%2?'#8ff0ff':'#ffe25a')}g.restore()}
+const ball=(...a)=>power()?powerball(...a):snowball(...a);
 function snowball(g,x,y,q){const e=SK.snowball||(SK.snowball=ballPic()),w=q*3.2;g.drawImage(e,x-w/2,y-w/2,w,w)}
 /* loose snow that falls behind a flying ball. at(t) gives a place on its path */
-function powder(at,t,q){for(let i=1;i<12;i++){const u=t-i*.045;if(u<=0)break;const[x,y]=at(u),k=1-i/12;c.globalAlpha=k*.95;circ(c,x+Math.sin(i*7.3)*q*.6,y+Math.cos(i*4.1)*q*.5+i*i*.5,q*.24*k+1.8,'#6f92d2');circ(c,x+Math.sin(i*7.3)*q*.6,y+Math.cos(i*4.1)*q*.5+i*i*.5,q*.24*k+.6,'#fff')}c.globalAlpha=1}
+function powder(at,t,q){for(let i=1;i<12;i++){const u=t-i*.045;if(u<=0)break;const[x,y]=at(u),k=1-i/12;c.globalAlpha=k*.95;circ(c,x+Math.sin(i*7.3)*q*.6,y+Math.cos(i*4.1)*q*.5+i*i*.5,q*.24*k+1.8,power()?'#7a1fd0':'#6f92d2');circ(c,x+Math.sin(i*7.3)*q*.6,y+Math.cos(i*4.1)*q*.5+i*i*.5,q*.24*k+.6,power()?(i%2?'#ffe25a':'#ff8af0'):'#fff')}c.globalAlpha=1}
 
 function flame(g,x,w,h,t){                          // one tongue of fire, base at y 0, three flat layers
   for(const[k,f]of[[1,'#e5304a'],[.72,'#ff8a1f'],[.42,'#ffe25a']]){const a=w*k/2,y=-h*k*(1+.16*Math.sin(t*7+x)),q=Math.sin(t*5+x*1.7)*w*.22;
@@ -1421,7 +1433,7 @@ function paintAll(){
   if(live){for(const o of G.eat){const q=clamp(o.t,0,1);c.save();c.translate(o.x0+(o.x1-o.x0)*q,o.y0+(CTR-o.y0)*q-Math.sin(q*Math.PI)*60);if(q<1)kitty(c,'jump',COAT[o.coat||0],G.t,o.own,[0,.6],o.x1<o.x0?-1:1);else{c.translate(0,calm?0:Math.max(0,Math.sin(G.t*9+o.x1))*3);kitty(c,'sit',COAT[o.coat||0],G.t+o.x1,o.own,[0,1])}c.restore()}
     if(G.dinner>0){for(const o of[...G.eat.filter(o=>o.t>=1).map(o=>o.x1),...G.climb.map(o=>o.x)])fishPlate(c,o,CTR+4,clamp(G.dinner/G.dmax*1.1-.05,0,1));
       const q=[...G.eat.map(o=>o.x1),...G.climb.map(o=>o.x)],x=clamp(q.reduce((p,o)=>p+o,0)/Math.max(1,q.length),106,W-106),y=CTR-101;box(c,x-94,y-15,188,30,15,INK);box(c,x-91,y-12,182,24,12,'#4a1f96');box(c,x-91,y-12,Math.max(24,182*G.dinner/G.dmax),24,12,'#dc1f45');c.fillStyle='#fff';c.font='400 18px "Lilita One",sans-serif';c.textAlign='center';c.fillText('Cats are eating: '+Math.ceil(G.dinner)+'s',x,y+6)}}
-  for(const s of G.shots){const[x,y]=arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},s.t),z=.86-s.t*.44;if(s.snow){powder(t=>arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},t),s.t,50*z);snowball(c,x,y,56*z);continue}c.save();c.translate(x,y);c.rotate(-s.t*TAU*1.5);c.scale(z,z);c.translate(0,75);bottle(c,s.slow);c.restore()}
+  for(const s of G.shots){const[x,y]=arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},s.t),z=.86-s.t*.44;if(s.snow){powder(t=>arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},t),s.t,50*z);ball(c,x,y,56*z);continue}c.save();c.translate(x,y);c.rotate(-s.t*TAU*1.5);c.scale(z,z);c.translate(0,75);bottle(c,s.slow);c.restore()}
   bolts();for(const q of G.trails){c.globalAlpha=clamp(q.l*1.6,0,1);c.lineCap='round';for(const[z,f]of[[30,'#e5304a'],[18,'#ff8a1f'],[8,'#ffe25a']]){c.strokeStyle=f;c.lineWidth=z*q.l;c.beginPath();c.moveTo(q.x0,q.y0);c.lineTo(q.x1,q.y1);c.stroke()}}c.globalAlpha=1;
   if(live&&G.dim>.02){const p=G.mouse?point():(G.lamp||{x:W/2,y:330}),R=W<700?150:190,q=c.createRadialGradient(p.x,p.y,R*.35,p.x,p.y,R*1.5),a=G.dim*.95;q.addColorStop(0,'rgb(18 6 48/0)');q.addColorStop(1,`rgb(18 6 48/${a})`);c.fillStyle=q;c.fillRect(-60,-60,W+120,vh+120);
     c.globalAlpha=G.dim;for(const o of G.things)if(o.k==='cat'){const y=o.gy??ROWS[o.row].y,up=o.pz||(o.pose==='hop'&&o.h>=0);if(o.pose==='sleep'){c.fillStyle='#fff';c.font='400 22px "Lilita One",sans-serif';c.fillText('z',o.x-46,o.y-22)}else{const x=o.x+(up||o.pose==='walk'?(o.dir||1)*25:0),e=y-(up||o.pose==='walk'?42:48.5);for(const k of up||o.pose==='walk'?[-11,11]:[-12.6,12.6]){oval(c,x+k,e,7,8,'#d8f57a');oval(c,x+k,e,3.6,6.4,INK);circ(c,x+k-1.6,e-2.6,1.8,'#fff')}}}else if(o.k==='jackpot'){c.save();c.translate(o.x,o.y);item(c,'jackpot',G.t);c.restore()}c.globalAlpha=1}
@@ -1430,13 +1442,13 @@ function paintAll(){
   if(live&&G.mode==='play'&&(G.lv>0||G.daily)&&(G.mouse??DESK)){const p=point();if(LOOK===1){circ(c,p.x,p.y,14,INK);circ(c,p.x,p.y,11.5,'#fff');circ(c,p.x,p.y,8.5,'#ff1236')}else{circ(c,p.x,p.y,10.5,INK);circ(c,p.x,p.y,7.5,'#fff')}}   // desktop only: the mouse arrow is hidden over the game, so this shows where the bottle goes
   if(live&&G.coach){const o=G.coach,x=o.x+vel(o.row)*flight(from(),o),y=o.y,p=calm?0:Math.sin(G.t*6);c.lineWidth=6;c.strokeStyle='#ffd23f';c.beginPath();c.arc(x,y,48+p*5,0,TAU);c.stroke();const tx=clamp(x,84,W-84);box(c,tx-74,y-104-p*3,148,38,19,'#fff');c.fillStyle=INK;c.font='800 19px Nunito,sans-serif';c.textAlign='center';c.fillText('Tap the ring!',tx,y-79-p*3)}
   for(const q of G.orbs)if(q.t>0){const e=q.t*q.t,gx=W*clamp(G.got/L().goal,.04,.96),gy=(G.gt||80)-8;circ(c,q.x+(gx-q.x)*e,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30,6*(1-e*.4),'#8fe0b0');circ(c,q.x+(gx-q.x)*e-1.5,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30-1.5,2.4,'#fff')}
-  for(const b of G.balls)if(b.t>0){const q=b.t,at=t=>[b.x0+(b.o.x-b.x0)*t,b.y0+(b.o.y-b.y0)*t-Math.sin(t*Math.PI)*60];powder(at,q,17);snowball(c,...at(q),19)}
+  for(const b of G.balls)if(b.t>0){const q=b.t,at=t=>[b.x0+(b.o.x-b.x0)*t,b.y0+(b.o.y-b.y0)*t-Math.sin(t*Math.PI)*60];powder(at,q,17);ball(c,...at(q),19)}
   if(LOOK===1&&live)flakes(vh,1);
   if(live&&G.ice>0)frost(vh);
   if(live&&G.shield>0&&G.low){const q=G.low,side=q.x+q.w+250<W-190,x=(side?q.x+q.w+12:q.x)+160,y=side?q.y+q.h/2:q.y-19;box(c,x,y-16,56,32,16,'#d9f4ff');shieldPic(c,x+17,y,.44);c.fillStyle=INK;c.font='400 19px "Lilita One",sans-serif';c.textAlign='center';c.fillText(G.shield,x+40,y+7)}
   if(live){stars(vh);inferno(vh);if(!solo()&&G.low){const q=G.low,side=q.x+q.w+(G.shield>0?250:170)<W-190,x=side?q.x+q.w+12:q.x,y=side?q.y+q.h/2:q.y-19,hot=G.cups===3;handPic||(handPic=sheet(124,148),icon(ctx(handPic),'hand2'));box(c,x,y-16,152,32,16,hot?'#ffd23f':'rgb(43 17 69/.88)');for(let i=0;i<4;i++){c.save();c.globalAlpha=i<G.cups?1:.28;c.translate(x+17+i*26,y);const k=.31*(hot&&i===3&&!calm?1+.2*Math.sin(G.t*8):1);c.scale(k,k);item(c,'trophy');c.restore()}c.fillStyle=hot?INK:'#fff';c.fillRect(x+110,y-4,9,2.6);c.fillRect(x+110,y+1.6,9,2.6);c.drawImage(handPic,x+121,y-16,27,32)}}
   if(live){if(G.hin>.02){const y=(1-G.hin)*330;c.save();c.translate(W,y);c.scale(-1,1);G.flip=1;hand(c);G.flip=0;c.restore();if(G.hands>0){const x=W-G.hand.x-36,z=G.hand.y+y-128;circ(c,x,z,23,INK);circ(c,x,z,19,'#fff');c.fillStyle=INK;c.font='400 24px "Lilita One",sans-serif';c.textAlign='center';c.fillText(G.hands,x,z+8)}}hand(c)}
-  if(live&&G.snow>0){const z=(W<700?24:30)*(calm?1:1+.07*Math.sin(G.t*8)),x=W-(W<700?84:104),y=G.hand.y-172;c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.strokeText('Snowball!',x,y);c.fillStyle='#8fe0ff';c.fillText('Snowball!',x,y)}
+  if(live&&G.snow>0){const z=(W<700?24:30)*(calm?1:1+.07*Math.sin(G.t*8)),x=W-(W<700?84:104),y=G.hand.y-172;c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;{const n=power()?'Power ball!':'Snowball!';c.strokeText(n,x,y);c.fillStyle=power()?'#ff9df2':'#8fe0ff';c.fillText(n,x,y)}}
   else if(live&&G.fire){const z=W<700?24:30,x=W-(W<700?84:104),y=G.hand.y-172-(G.triple?32:0),t=G.fire>1?'Fire x'+G.fire:'Fire throw!';c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.strokeText(t,x,y);c.fillStyle='#ffd23f';c.fillText(t,x,y)}
   if(live&&G.rain>0&&!G.fire&&!G.triple&&!G.snow){const z=W<700?24:30,x=W-(W<700?84:104),y=G.hand.y-172;c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.strokeText('Rainbow!',x,y);c.fillStyle='#ffd23f';c.fillText('Rainbow!',x,y)}
   if(live&&G.triple&&!G.snow){const z=(W<700?24:30)*(calm?1:1+.07*Math.sin(G.t*8));c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;const x=W-(W<700?84:104),y=G.hand.y-172;c.strokeText('Triple throw!',x,y);c.fillStyle='#ffd23f';c.fillText('Triple throw!',x,y)}
@@ -1492,7 +1504,7 @@ addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener
 paint();level(0);G.aim={x:W/2,y:330};guide();logo();menu();document.fonts&&document.fonts.load('400 74px "Lilita One"').catch(()=>{}).then(()=>document.fonts.ready).then(()=>{guide();shop();logo()});show();requestAnimationFrame(loop);
 }
 </script>
-<script>(()=>{const V='cb31437e92';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
+<script>(()=>{const V='28ddde3507';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
 const go=()=>{if(!next||!free())return;const u=new URL(location.href);if(u.searchParams.get('v')===next)return;u.searchParams.set('v',next);location.replace(u)};
 const ask=()=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();next=/^[0-9a-f]{10}$/.test(t)&&t!==V?t:'';go()}).catch(()=>{});
 if(location.protocol!=='file:'){ask();addEventListener('pageshow',e=>e.persisted&&ask());document.addEventListener('visibilitychange',()=>document.hidden||ask());setInterval(ask,300000);setInterval(go,5000)}})()</script>
