@@ -127,6 +127,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
 @media(max-height:350px){.tile canvas{display:none}.many .tile span,#end .tot em{display:none}#end .tot .tries i{width:13px;height:13px}#end .tot .tries b{font-size:12px}}
 @media(max-height:350px){.tiles{gap:14px 5px}.tile{padding-top:9px}.tile em{top:-13px}}@media(max-height:620px){.many .tiles{gap:14px 5px}.many .tile{padding-top:9px}.many .tile em{top:-13px}}
 @media(min-width:700px) and (min-height:481px){#paused .pop{width:min(100%,760px)!important}#end .pop{width:min(100%,460px)}#paused .tile canvas{width:46px;height:55px}#paused .tile b{font-size:16px}#paused .tile span{font-size:14px}#paused .tiles{gap:12px 10px}#paused .tile .buy{min-height:40px}#paused .many .tile canvas,#paused #d2.many .tile canvas{display:block;width:34px;height:41px}}
+.tile .buy{white-space:nowrap}@media(max-width:350px),(max-height:350px){.tile .buy{font-size:16px}.tile .buy .coin{width:12px;height:12px;margin-right:2px}}@media(max-height:600px) and (max-width:480px){#start .lead{display:none}}#endless{width:100%;min-height:48px;padding:7px 12px;border-radius:14px;border:3px solid var(--deep);background:var(--plum);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font:600 14px/1.25 Nunito,sans-serif}#endless[hidden]{display:none}#endless b{font:800 16px/1.2 Nunito,sans-serif}#endless span{text-align:right}#endless:disabled{background:var(--soft);color:var(--ink);cursor:default}
 #store section{display:grid;gap:8px;align-content:start}.card h3{font:400 21px/1.1 "Lilita One",sans-serif;margin:4px 0 0;color:var(--ink)}.hr strong{font-weight:800;font-size:14px;margin-right:4px}#hups .hr{background:none;border-color:var(--soft);padding:8px}#hups .hr.on{border-color:var(--deep)}#hups .hr canvas{width:40px;height:48px}#hups .hr{grid-template-columns:40px minmax(0,1fr) auto}#hups p{grid-column:1/-1;font-size:14px;line-height:1.35}
 .tot em{font-style:normal;white-space:nowrap}#helphead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}#back2{justify-self:start;display:flex;align-items:center;gap:5px;padding:6px 14px 6px 9px;min-height:44px}
 #help{grid-template-rows:minmax(0,1fr);overflow:hidden}#help .card{max-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px}#help .go{width:100%}#read{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;gap:18px;align-content:start;border-block:2px solid var(--soft);padding:12px 0 14px;scrollbar-width:none}#read::-webkit-scrollbar{display:none}#shelf2.long #read{padding-right:19px}#pages{display:grid;gap:18px}#read section{display:grid;gap:7px;align-content:start}#read canvas{width:100%;max-width:560px;height:auto;margin:auto}#by{text-align:center;border-top:2px solid var(--soft);padding-top:14px}
@@ -147,6 +148,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
   <button class="alt" id="anew" hidden>Start again from level 1</button>
   <div id="pickl" hidden></div>
   <button id="today"></button>
+  <button id="endless" hidden></button>
   <div class="trio"><button class="alt" id="toawards"></button><button class="alt" data-shop>Shop</button><button class="alt" id="tohelp">Help</button></div>
 </div></div>
 <div class="veil" id="paused" hidden><div class="card pop"><h2>Paused</h2><p id="pinfo"></p><div class="kit" id="d2"></div><button class="go" id="resume">Continue</button><button class="alt" id="restart">Start again</button><div class="trio"><button class="alt" id="quit">Main menu</button><button class="alt" data-shop>Shop</button></div></div></div>
@@ -180,7 +182,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
   <dt>Bell</dt><dd>All the cats go to eat fish for 5 seconds. You also get 2 bottles and 3 seconds.</dd>
   <dt>Rainbow can</dt><dd>From level 15, on the top shelf. Hit it, and lightning hits the 6 nearest prizes.</dd>
   <dt>Royal bell</dt><dd>From level 16. The cats eat for 12 seconds. You also get 3 bottles and 5 seconds.</dd>
-  <dt>Treasure chest</dt><dd>From level 20. Hit it 3 times to open it. You get 300 points and 15 coins.</dd></dl></section>
+  <dt>Treasure chest</dt><dd>From level 20. Hit it 3 times to open it. You get 300 points and 15 coins. At levels 24 and 25 it has a shield, so it needs 4 hits. You also get 2 bottles for it.</dd></dl></section>
   <section><h3>The Fizz bar</h3><dl>
   <dt>Fill it</dt><dd>Hits fill the bar. Misses take some fizz away.</dd>
   <dt>More points</dt><dd>The fuller the bar, the more points you get: up to 4 times as many. The flying star always gives 200.</dd>
@@ -203,12 +205,15 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
   <section><h3>Coins, helpers and upgrades</h3><dl>
   <dt>Coins</dt><dd>You earn 1 coin for every 20 points.</dd>
   <dt>Helpers</dt><dd>They work for one level. Add them before a level or when you pause. In each level you can use 1 second hand, 1 fish treat, 3 extra bottles and 2 fire throws.</dd>
-  <dt>From level 18</dt><dd>4 new helpers open. More time gives 6 seconds. The cat shield saves you when you hit a cat. Freeze stops everything for 7 seconds. Rainbow hits 6 prizes in one throw.</dd>
+  <dt>From level 18</dt><dd>3 new helpers open. More time gives 6 seconds. The cat shield saves you when you hit a cat. Freeze stops everything for 7 seconds.</dd>
+  <dt>From level 21</dt><dd>You can add only 3 helpers for each try, and they cost more. Choose well!</dd>
+  <dt>From level 24</dt><dd>The rainbow helper opens. It hits 6 prizes in one throw.</dd>
   <dt>Plus and minus</dt><dd>Tap a helper to add it. Tap − to remove it and get your coins back.</dd>
   <dt>Upgrades</dt><dd>You keep these. Extra time helps you in every level. Hats and soda colours are just for looks.</dd></dl></section>
   <section><h3>Levels and tries</h3><dl>
   <dt>25 levels</dt><dd>Each level brings something new. The real fight starts at level 18, and level 25 is the hardest.</dd>
-  <dt>3 tries</dt><dd>If you lose all 3 tries at a level, you go back to your last checkpoint: level 1, 5, 9, 13, 15, 18 or 22.</dd>
+  <dt>Endless mode</dt><dd>Beat level 25 to open it. You start with 2 cat shields and no other help. Every round gets harder. How far can you go?</dd>
+  <dt>Tries</dt><dd>You get 3 tries at each level, but only 2 at levels 24 and 25. If you lose them all, you go back to your last checkpoint: level 1, 5, 9, 13, 15, 18 or 22.</dd>
   <dt>Daily challenge</dt><dd>There is a new one every day. You can try it as often as you like that day.</dd>
   <dt>Your progress</dt><dd>It is saved on this device, in this browser.</dd></dl></section>
   </div><p id="by">Developed by <b>Bishal Kar</b></p></div><i id="bar2" aria-hidden="true" hidden><i></i></i></div>
@@ -223,29 +228,32 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
 const H=720; let CTR=612, W=1000, S=1, bg;
 
 /* ---------- saved progress ---------- */
-let save={seen:{},learn:0,st:{},won:[],day:0,hat:0,top:0,far:1,coins:0,glass:0,hand:0,soda:0,mute:false,clock:0};
+let save={seen:{},king:{round:0,score:0},learn:0,st:{},won:[],day:0,hat:0,top:0,far:1,coins:0,glass:0,hand:0,soda:0,mute:false,clock:0};
 const TEST=/[?&#]test/.test(location.href), KEY='fizzy-smash'+(TEST?'-test':'');   // add ?test to the address to open any level; it keeps its own save
 
 const RESET=3, FIRST={...save};   // a higher number makes every player start again from level 1, once
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if((save.reset|0)<RESET)save={...FIRST,seen:{},mute:!!save.mute,v17:1,reset:RESET};
+if((save.reset|0)<RESET)save={...FIRST,seen:{},king:{round:0,score:0},mute:!!save.mute,v17:1,reset:RESET};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 keep();
 const SODA=[['#ff5a72','#c9183a'],['#ff9d2e','#dd6500'],['#b06bff','#6d2bc9'],['#4fc0ff','#1667c9'],['#8fe04f','#2f9a1e']];
 const FLAVOUR=['cherry','orange','grape','blueberry','lime'], HATS=['no hat','a bow','a party hat','a crown'];
 /* helpers work in one level only. max: how many you can use in a level. They can be removed for a full refund until the level starts */
 const HELPERS=[
-  {k:'hand2',max:1,cost:25,name:'Second hand',one:'second hand',tip:'4 hits',what:'Throws with you and leaves after 4 hits. Never hits a cat.'},
-  {k:'fish',max:1,cost:40,name:'Fish treat',one:'fish treat',tip:'Cats eat 15s',what:'All the cats eat fish for 15 seconds.'},
-  {k:'glass',max:3,cost:15,name:'Extra bottle',one:'extra bottle',tip:'1 throw',what:'One more throw. You can add up to 3.'},
-  {k:'fire',max:2,cost:20,name:'Fire throw',one:'fire throw',tip:'Cannot miss',what:'Hits a prize at once and cannot miss. You can add up to 2.'},
+  {k:'hand2',max:1,cost:25,max2:1,cost2:45,name:'Second hand',one:'second hand',tip:'4 hits',what:'Throws with you and leaves after 4 hits. Never hits a cat.'},
+  {k:'fish',max:1,cost:40,max2:1,cost2:75,name:'Fish treat',one:'fish treat',tip:'Cats eat 15s',what:'All the cats eat fish for 15 seconds.'},
+  {k:'glass',max:3,cost:15,max2:2,cost2:30,name:'Extra bottle',one:'extra bottle',tip:'1 throw',what:'One more throw. You can add up to 3.'},
+  {k:'fire',max:2,cost:20,max2:1,cost2:45,name:'Fire throw',one:'fire throw',tip:'Cannot miss',what:'Hits a prize at once and cannot miss. You can add up to 2.'},
   /* these four open when you reach level 18 */
-  {k:'time',from:18,max:2,cost:30,name:'More time',one:'more time',tip:'+6 seconds',what:'6 more seconds. You can add up to 2.'},
-  {k:'shield',from:18,max:2,cost:35,name:'Cat shield',one:'cat shield',tip:'Saves 1 try',what:'If you hit a cat, the shield breaks and you play on. You can add up to 2.'},
-  {k:'ice',from:18,max:1,cost:45,name:'Freeze',one:'freeze',tip:'Stops all 7s',what:'The shelves, the cats and the clock stop for 7 seconds.'},
-  {k:'rain',from:18,max:1,cost:50,name:'Rainbow',one:'rainbow throw',tip:'Hits 6 things',what:'Your next throw hits the 6 nearest prizes at once.'}];
+  {k:'time',from:18,max:2,cost:30,max2:1,cost2:55,name:'More time',one:'more time',tip:'+6 seconds',what:'6 more seconds. You can add up to 2.'},
+  {k:'shield',from:18,max:2,cost:35,max2:1,cost2:65,name:'Cat shield',one:'cat shield',tip:'Saves 1 try',what:'If you hit a cat, the shield breaks and you play on. You can add up to 2.'},
+  {k:'ice',from:18,max:1,cost:45,max2:1,cost2:80,name:'Freeze',one:'freeze',tip:'Stops all 7s',what:'The shelves, the cats and the clock stop for 7 seconds.'},
+  {k:'rain',from:18,at:24,max:1,cost:150,max2:1,cost2:150,name:'Rainbow',one:'rainbow throw',tip:'Hits 6 things',what:'Your next throw hits the 6 nearest prizes at once.'}];
 const none=()=>Object.fromEntries(HELPERS.map(h=>[h.k,0])), open=()=>HELPERS.filter(h=>!h.from||TEST||save.far>=h.from||save.kit[h.k]);
 const MORE=6, FREEZE=7;   // seconds
+/* from level 21 there are fewer helpers, they cost more, and a try can have only 3 of them: choose well */
+const FEW=3, forLv=()=>(midLevel()?G.lv:save.run.lv)+1, late=()=>forLv()>20, costOf=h=>late()?h.cost2:h.cost, most1=h=>late()?h.max2:h.max, locked=h=>h.at&&forLv()<h.at&&!save.kit[h.k],
+  picked=()=>HELPERS.reduce((a,h)=>a+save.kit[h.k]+(midLevel()?G.used[h.k]:0),0), noMore=()=>late()&&picked()>=FEW;
 const UPS=[                                         // yours for good. what: plain benefit, now: what you have, next: what you get, done: said after buying
   {k:'clock',tip:'+2s, every level',name:'Extra time',max:4,cost:l=>50+l*50,what:'More time in every level.',now:l=>`+${l*2}s`,next:l=>`+${l*2+2}s`,done:l=>`Done! You get ${l*2} extra seconds in every level.`},
   {k:'hand',name:'Steadier hand',max:3,cost:l=>30+l*45,what:'From level 19, your hand shakes less.',now:l=>`${100-l*20}% shake`,next:l=>`${80-l*20}%`,done:l=>`Done! Your hand now shakes ${l*20}% less.`},
@@ -272,16 +280,17 @@ const LEVELS=[
   {speed:102,gap:[142,194],time:38,cats:2,climb:2,goal:900,bottles:15,n:'The rainbow can',news:'Look at the top shelf. Hit the rainbow can and it hits 6 more things!',ic:'rcan',f:['jack','chase','guard','rcan']},
   {speed:102,gap:[144,196],time:38,cats:2,climb:2,goal:1050,bottles:15,n:'The royal bell',news:'Hit the blue bell with a crown. The cats eat for 12 seconds!',ic:'rbell',f:['jack','chase','switch','rcan','rbell']},
   {speed:108,gap:[144,198],time:36,cats:3,climb:2,goal:1200,bottles:14,n:'Big waves',news:'The prizes go up and down like boats on the sea.',ic:'wave',f:['jack','chase','crack','wave','wind','rcan','rbell']},
-  {speed:112,gap:[146,200],time:36,cats:3,climb:2,goal:1250,bottles:14,n:'Bubble party',news:'Prizes float up in bubbles and give double points. <b>4 new helpers are open!</b>',ic:'bubble',f:['jack','chase','guard','jerk','bubble','rcan','rbell']},
+  {speed:112,gap:[146,200],time:36,cats:3,climb:2,goal:1250,bottles:14,n:'Bubble party',news:'Prizes float up in bubbles and give double points. <b>3 new helpers are open!</b>',ic:'bubble',f:['jack','chase','guard','jerk','bubble','rcan','rbell']},
   {speed:114,gap:[146,200],time:36,cats:3,climb:2,goal:1300,bottles:14,n:'Now you see it',news:'Prizes fade away, then come back. Remember them!',ic:'ghost',f:['jack','chase','crack','guard','ghost','rcan','rbell']},
-  {speed:116,gap:[148,202],time:36,cats:3,climb:2,goal:1300,bottles:14,n:'The treasure chest',news:'Hit the chest 3 times to open it: 300 points and 15 coins.',ic:'chest',f:['jack','chase','crack','guard','dome','switch','chest','rcan','rbell']},
-  {speed:118,gap:[148,204],time:35,cats:3,climb:2,goal:1350,bottles:14,n:'Hot and dangerous',news:'Never hit a bomb. It takes 5 seconds from you!',ic:'bomb',f:['jack','chase','guard','jerk','bomb','chest','rcan','rbell']},
-  {speed:120,gap:[148,204],time:35,cats:3,climb:2,goal:1350,bottles:14,n:'Slippery ice',news:'The shelves slide one way, and then the other way.',ic:'slide',f:['jack','chase','guard','dome','slide','chest','rcan','rbell']},
-  {speed:122,gap:[150,206],time:35,cats:3,climb:2,goal:1900,bottles:14,n:'City of tricks',news:'A new trick every few seconds, and bombs too.',ic:'mix',mix:['ghost','switch','dark','wave'],f:['jack','chase','crack','guard','mix','bomb','chest','rcan','rbell']},
-  {speed:124,gap:[150,206],time:34,cats:4,climb:2,goal:2400,bottles:14,n:'Cats on the moon',news:'Everything floats: bubbles, waves and wind, with bombs in between.',ic:'bubble',f:['jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
-  {speed:124,gap:[152,208],time:35,cats:4,climb:2,goal:2500,bottles:14,n:'The cat king',news:'The last and hardest level. Beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
+  {speed:116,gap:[148,202],time:36,cats:3,climb:2,goal:1300,bottles:14,n:'The treasure chest',news:'Hit the chest 3 times to open it: 300 points and 15 coins.',ic:'chest',ch:[11,15],f:['jack','chase','crack','guard','dome','switch','chest','rcan','rbell']},
+  {speed:118,gap:[148,204],time:35,cats:3,climb:2,goal:1600,bottles:14,n:'Hot and dangerous',news:'Never hit a bomb. It takes 5 seconds from you! <b>From here you can add only 3 helpers.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','guard','jerk','bomb','chest','rcan','rbell']},
+  {speed:120,gap:[148,204],time:35,cats:3,climb:2,goal:1800,bottles:14,n:'Slippery ice',news:'The shelves slide one way, and then the other way.',ic:'slide',ch:[9,13],f:['jack','chase','guard','dome','slide','chest','rcan','rbell']},
+  {speed:122,gap:[150,206],time:33,cats:3,climb:2,goal:2500,bottles:14,n:'City of tricks',news:'A new trick every few seconds, with bombs and less time.',ic:'mix',mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','guard','mix','bomb','chest','rcan','rbell']},
+  {speed:124,gap:[150,206],time:31,cats:4,climb:2,goal:2900,bottles:14,n:'Cats on the moon',news:'<b>Only 2 tries now.</b> The treasure has a shield, so it needs 4 hits. The rainbow helper is open!',ic:'bubble',ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
+  {speed:124,gap:[152,208],time:31,cats:4,climb:2,goal:3000,bottles:14,n:'The cat king',news:'The last and hardest level. Only 2 tries to beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
 /* wide screens show more prizes at once, so the goal is a little higher there */
-const WIDE=[0,0,0,0,0,0,0,0,0,780,850,800,1150,1200,1650,1900,2100,2200,2400,2400,2400,2400,3400,4200,4600];
+const WIDE=[0,0,0,0,0,0,0,0,0,780,850,800,1150,1200,1650,1900,2100,2200,2400,2400,2500,2500,3600,3900,4200];
+const TRY=n=>n>22?2:3;   // tries at a level: 2 for the last two
 const END=LEVELS.length-1, CPS=[0,4,8,12,14,17,21], CP=n=>Math.max(...CPS.filter(c=>c<=n));   // checkpoints: levels 1, 5, 9, 13, 15, 18 and 22
 const task=()=>G.daily?G.daily.k:L().k||'points', UNIT={points:'points',vase:'purple pots',trophy:'trophies',dome:'domes',tiny:'tiny things'};
 const HELP=4, FISH=15;   // the second hand stays until it has hit 4 things; seconds without cats for a fish treat
@@ -299,7 +308,7 @@ const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth()
 const daily=()=>DAILY[(today()*7+3)%DAILY.length];
 /* awards: name, what to do, which count, how many, coins */
 const AWARDS=[['Warming up','Reach level 3','far',3,10],['Sharp eye','Hit 100 things','hits',100,20],['On fire','Make 5 fire throws','fire',5,20],['Lucky star','Catch 15 jackpots','jackpot',15,30],['No misses','Hit 10 in a row','row',10,30],['Cat friend','Reach level 5','far',5,25],
-  ['Trophy hunter','Hit 25 trophies','trophy',25,30],['Regular','Finish 3 daily challenges','days',3,30],['Dinner time','Ring 10 bells','bell',10,25],['Glass act','Break 20 domes','dome',20,30],['Night shift','Reach level 8','far',8,50],['Seven days','Reach a 7-day streak','streak',7,70],['Two hands','Earn a second hand','two',1,40],['Rainbow maker','Hit 10 rainbow cans','rcan',10,40],['High flyer','Reach level 18','far',18,60],['Treasure hunter','Open 5 treasure chests','chest',5,50],['Fizz master','Finish all 25 levels','wins',1,150]];
+  ['Trophy hunter','Hit 25 trophies','trophy',25,30],['Regular','Finish 3 daily challenges','days',3,30],['Dinner time','Ring 10 bells','bell',10,25],['Glass act','Break 20 domes','dome',20,30],['Night shift','Reach level 8','far',8,50],['Seven days','Reach a 7-day streak','streak',7,70],['Two hands','Earn a second hand','two',1,40],['Rainbow maker','Hit 10 rainbow cans','rcan',10,40],['High flyer','Reach level 18','far',18,60],['Treasure hunter','Open 5 treasure chests','chest',5,50],['Never stops','Reach round 5 in endless mode','round',5,80],['Legend','Reach round 10 in endless mode','round',10,200],['Fizz master','Finish all 25 levels','wins',1,150]];
 
 /* ---------- things on the shelves ---------- */
 const KIND={
@@ -820,7 +829,7 @@ function fresh(k){const o={k},p=KIND[k].pts;if(has('dome')&&p>=(task()==='dome'?
 const gapFor=i=>rnd(...L().gap)*(i?1:1.25)*(W<700?1-.027*Math.min(G.lv,15):1); // narrow screens show fewer things, so pack them a little closer
 function entry(i){const r=ROWS[i],n=G.dinner>0?r.queue.findIndex(q=>q.k!=='cat'):0,o=(n<0?null:r.queue.splice(n,1)[0])||fresh(r.last=kindFor(i,r.last));put1(o,r.d>0?-60:W+60,i)}
 function level(n){
-  G.lv=n;const l=L();if(!G.daily&&!l.k){l.g0??=l.goal;l.goal=W>900&&innerHeight>480&&WIDE[n]||l.g0}G.place=G.daily?today()%12:placeOf(n);if(bg.place!==G.place)paint();Object.assign(G,{got:0,base:G.score,bottles:l.bottles,used:none(),fizz:0,things:[],fly:[],shots:[],bits:[],words:[],cool:.3,pull:0,slow:0,shake:0,flood:0,thrown:0,ball:n?rnd(1.2,2):rnd(2.5,4),sticky:false,punch:0,left:l.time+save.clock*2,wait:!n&&!G.daily&&!save.learn?99:2,tick0:9,climb:[],pts:[],row:0,clock:0,trick:'',dim:0,wind:0,gust:1.5,air:0,blow:0,coach:null,tip:null,orbs:[],dinner:0,eat:[],gone:{trophy:0,vase:0},ice:0,shield:0,rain:0,zaps:[],when:{rcan:rnd(3,5),rbell:rnd(8,11),chest:rnd(5,8),bubble:1.5}});
+  G.lv=n;const l=L();if(!G.daily&&!l.k){l.g0??=l.goal;l.goal=W>900&&innerHeight>480&&WIDE[n]||l.g0}G.place=G.daily?G.daily.endless?placeOf(12):today()%12:placeOf(n);if(bg.place!==G.place)paint();Object.assign(G,{got:0,base:G.score,bottles:l.bottles,used:none(),fizz:0,things:[],fly:[],shots:[],bits:[],words:[],cool:.3,pull:0,slow:0,shake:0,flood:0,thrown:0,ball:n?rnd(1.2,2):rnd(2.5,4),sticky:false,punch:0,left:l.time+save.clock*2,wait:!n&&!G.daily&&!save.learn?99:2,tick0:9,climb:[],pts:[],row:0,clock:0,trick:'',dim:0,wind:0,gust:1.5,air:0,blow:0,coach:null,tip:null,orbs:[],dinner:0,eat:[],gone:{trophy:0,vase:0},ice:0,shield:0,rain:0,zaps:[],when:{rcan:rnd(3,5),rbell:rnd(8,11),chest:l.ch?rnd(3,5):rnd(5,8),bubble:1.5}});
   ROWS.forEach((r,i)=>{r.d=i%2?-1:1;r.m=1;r.warn=0;r.turn=rnd(3,5)+i*1.6;r.pos=0});
   // cats waiting on the counter; after your first throw they climb up one by one
   for(let i=0;i<=l.climb;i++)G.climb.push({x:seat()+i*(W<700?(G.hands>0?60:72):96),y:CTR,step:-1,t:-i*2,row:[0,2,1][i],own:i===0,coat:i?1+(l.cats+i-1+n)%8:0,pose:i===0?'sleep':i===1?(hard()?'hop':'walk'):'hop',path:null});
@@ -828,16 +837,25 @@ function level(n){
   for(let j=0;j<l.cats;j++){ROWS[[1,2,0,2,1][j]].queue.push({k:'cat',pose:hard()?['walk','hop','walk','hop'][j]:n?'walk':'sleep',coat:1+(j+n)%8,dir:1})}
   ROWS.forEach((r,i)=>{let x=rnd(10,60),k=0;while(x<W+30){if(r.queue.length&&k===1)put1(r.queue.shift(),x,i);else put1(fresh(r.last=kindFor(i,r.last)),x,i);x+=gapFor(i);k++}r.gap=rnd(30,120)});
 }
-const newRun=(lv,score=0,hands=0,cups=0)=>({lv,tries:3,score,mark:score,hands,cups});save.kit={...none(),...save.kit};if(save.glass){for(let i=0;i<save.glass;i++)save.coins+=40+i*40;save.glass=0}   // extra bottles used to be for good: coins back
+const newRun=(lv,score=0,hands=0,cups=0)=>({lv,tries:TRY(lv),score,mark:score,hands,cups});save.kit={...none(),...save.kit};if(save.glass){for(let i=0;i<save.glass;i++)save.coins+=40+i*40;save.glass=0}   // extra bottles used to be for good: coins back
 if(!save.run)save.run=newRun(CP(Math.min(LEVELS.length,save.far)-1));   // players from before keep their place
+if(!save.v26){save.v26=1;if(save.st.wins&&save.far>24&&save.run.lv<21)save.st.king=1;save.run.tries=Math.min(save.run.tries,TRY(save.run.lv));   // already beat level 25: endless mode is open
+  if(save.kit.rain||save.run.lv>19)for(const[k,c]of Object.entries({hand2:25,fish:40,glass:15,fire:20,time:30,shield:35,ice:45,rain:50})){save.coins+=c*(save.kit[k]|0);save.kit[k]=0}}   // helpers bought at the old price: coins back
 if(!save.v25){save.v25=1;if(save.st.wins){save.run=newRun(17,save.top);save.far=Math.max(save.far,18)}}   // finished the old 17 levels: go on with level 18
 if(!save.v17){save.v17=1;if(save.st.wins){save.run=newRun(15,save.top);save.far=Math.max(save.far,16)}}
 const goalText=l=>(l.t||`${l.goal} points`)+` in ${l.time+save.clock*2} seconds`;
 function begin(n){G.daily=null;if(save.run.lv!==n)save.run=newRun(n);const q=save.run,k=save.kit,last=q.tries===1,l=LEVELS[n],w=[[goalText(l),'#fff']];G.score=q.score;G.cups=q.cups|0;G.hands=q.two||k.hand2?HELP:Math.min(HELP,q.hands|0);q.two=0;q.hands=G.hands;G.hin=0;level(n);
-  if(q.tries<3)w.push([last?'Last try: 3 extra bottles!':'Try 2 of 3','#ffd23f']);if(last)G.bottles+=3;G.used={...k};G.fire=k.fire;if(k.fire)w.push([`${plural(k.fire,'fire throw')} ready`,'#8ff0b5']);if(G.cups===3)w.push(['1 more trophy for a second hand!','#ffd23f']);if(k.glass){G.bottles+=k.glass;w.push([`${plural(k.glass,'extra bottle')}`,'#8ff0b5'])}if(G.hands>0)w.push([`Second hand: ${plural(G.hands,'hit')} left`,'#8ff0b5']);if(k.fish){feed(FISH);w.push([`The cats are eating fish for ${FISH} seconds`,'#8ff0b5'])}
+  if(q.tries<TRY(n))w.push([last?n>22?'Last try!':'Last try: 3 extra bottles!':'Try 2 of 3','#ffd23f']);if(last&&n<23)G.bottles+=3;G.used={...k};G.fire=k.fire;if(k.fire)w.push([`${plural(k.fire,'fire throw')} ready`,'#8ff0b5']);if(G.cups===3)w.push(['1 more trophy for a second hand!','#ffd23f']);if(k.glass){G.bottles+=k.glass;w.push([`${plural(k.glass,'extra bottle')}`,'#8ff0b5'])}if(G.hands>0)w.push([`Second hand: ${plural(G.hands,'hit')} left`,'#8ff0b5']);if(k.fish){feed(FISH);w.push([`The cats are eating fish for ${FISH} seconds`,'#8ff0b5'])}
   if(k.time){G.left+=MORE*k.time;w.push([`+${MORE*k.time} seconds`,'#8ff0b5'])}if(k.shield){G.shield=k.shield;w.push([`${plural(k.shield,'cat shield')} ready`,'#8ff0b5'])}if(k.ice){G.ice=FREEZE;w.push([`Everything is frozen for ${FREEZE} seconds`,'#8ff0b5'])}if(k.rain){G.rain=k.rain;w.push(['Rainbow throw ready','#8ff0b5'])}
   Object.assign(k,none());G.mode='play';keep();show();const y=ROWS[0].y+64;say(W/2,y,'Level '+(n+1),'#fff',54);say(W/2,y+44,l.n,'#ffd23f',30);w.forEach(([t,f],i)=>say(W/2,y+80+i*34,t,f,22));if(n<1&&save.learn)say(108,CTR-110,'Your cat!','#fff',26)}
 function beginDaily(){const d=daily();G.tro=G.pots=G.fire=G.triple=0;G.score=0;G.hands=G.hin=0;G.shop='';G.daily=d;G.dl={speed:74,gap:[125,172],time:45,cats:1,climb:1,goal:d.goal,bottles:16,f:d.f,n:d.t,news:d.t};level(4);G.mode='play';show();say(W/2,310,"Today's challenge",'#ffd23f',42);say(W/2,356,d.t,'#fff',30)}
+/* no helpers, only two cat shields and one more every five rounds. Every round is a new place with one more trick, and it gives you a little more time and a few bottles */
+const TWISTS=['crack','wave','bubble','ghost','bomb','slide','dome','switch','dark','jerk'], solo=()=>G.daily&&!G.daily.endless, crowned=()=>TEST||save.st.king>0;
+function roundOf(n){const t=n-1,f=['jack','chase','guard','rcan','rbell','chest',TWISTS[t%10]];if(n>4)f.push(TWISTS[(t+3)%10]);if(n>9)f.push(TWISTS[(t+6)%10]);if(n>13)f.push('tiny');
+  return{speed:Math.min(138,94+n*4),gap:[Math.min(152,136+n*2),Math.min(208,188+n*2)],time:32,cats:1,climb:1,goal:Math.round((480+n*130+n*n*7)*(W>900&&innerHeight>480?1.6:1)/20)*20,bottles:14,ch:[10,14],armor:n>5?1:0,f}}
+function beginEndless(){G.tro=G.pots=G.fire=G.triple=G.cups=0;G.score=G.disp=0;G.hands=G.hin=0;G.shop='';G.round=1;G.daily={k:'points',t:'Round 1',endless:1};G.dl=roundOf(1);level(20);G.fight=save.king.score;G.shield=2;G.mode='play';show();say(W/2,310,'Endless mode','#ffd23f',46);say(W/2,356,'2 cat shields. How far can you go?','#fff',26)}
+function nextRound(){const n=++G.round,b=Math.max(6,11-(n>>2)),t=Math.max(8,17-n*.7);G.daily.t='Round '+n;G.dl=roundOf(n);G.got=0;G.bottles+=b;G.left=Math.min(48,G.left+t);G.tick0=9;G.place=placeOf(12+(n-1)%13);paint();const more=n%5===0;if(more)G.shield++;if(n===3||n===6||n===10)ROWS[1].queue.unshift({k:'cat',pose:'hop',coat:n%8+1,dir:1});
+  play('win');G.flood=1;for(let i=0;i<3;i++)shards(rnd(40,W-40),rnd(120,380),['#ffd23f','#ff5a72','#8fe0b0','#fff'],16,1.2);say(W/2,300,'Round '+n,'#ffd23f',60);say(W/2,346,PLACES[G.place].n.replace(/^./,x=>x.toUpperCase()),'#fff',28);say(W/2,380,`+${b} bottles, +${Math.round(t)} seconds${more?', +1 cat shield':''}`,'#8ff0b5',24)}
 function home(){G.daily=null;G.shop='';G.mode='start';G.hands=G.hin=0;level(0);menu();show()}
 function cont(){G.tro=G.pots=G.fire=G.triple=0;G.disp=save.run.score;G.shop='';G.newBest=false;G.best0=save.top;tally('games');begin(save.run.lv)}
 function newGame(){save.run=newRun(0);cont()}
@@ -868,26 +886,28 @@ function ignite(y,why){if(G.fire<2)G.fire++;G.sticky=false;play('ignite');say(W/
 function smash(o,how){
   if(o.dead||o.k==='cat')return;
   if(o.k==='bomb'){if(how!=='hand')return;o.dead=1;G.left=Math.max(.4,G.left-5);G.tick0=9;G.row=G.tro=G.pots=0;G.fizz=Math.max(0,G.fizz-30);G.slow=.2;G.shake=2.6;buzz(80);play('boom');shards(o.x,o.y,KIND.bomb.bits,36,1.8);say(o.x,o.y-34,'Boom! 5 seconds lost','#ffb08a',34);return}
+  if(o.shield){o.shield=0;o.rich=1;o.jolt=1;shards(o.x,o.y,['#8fe0ff','#fff','#3fc0ff'],30,1.4);play('guard');say(o.x,o.y-56,'Shield broken! 3 more hits','#8fe0ff',28);if(how==='hand')G.fizz=Math.min(100,G.fizz+6);G.shake=Math.max(G.shake,.7);return}
   if(o.k==='chest'&&(o.hp=(o.hp??3)-1)>0){o.jolt=1;shards(o.x,o.y-10,['#ffcf45','#c97a34'],12);play('clang');say(o.x,o.y-52,plural(o.hp,'more hit'),'#ffd23f',28);if(how==='hand')G.fizz=Math.min(100,G.fizz+6);G.shake=Math.max(G.shake,.5);return}
   if(o.dome){o.dome=0;count('dome');tally('dome');shards(o.x,o.y-8,['#fff','#d9f4ff','#bfe9ff'],16);play('clink');if(how==='hand'||how==='chain'){say(o.x,o.y-60,'Glass broken!','#fff',26);G.fizz=Math.min(100,G.fizz+5);G.shake=Math.max(G.shake,.3);return}}
   o.dead=1;const K=KIND[o.k],p=K.flat?K.pts:K.pts*(o.s||o.bub?2:1)*(how==='burst'?2:mult());
   G.score+=p;if(task()==='points')G.got+=p;count(o.k);if(o.s)count('tiny');if(p){tally('hits');if(o.k==='trophy'||o.k==='jackpot')tally(o.k)}
   if(p){G.slow=Math.max(G.slow,.045);for(let i=0;i<clamp(2+p/25,3,8);i++)G.orbs.push({x:o.x+rnd(-14,14),y:o.y+rnd(-14,14),x0:o.x,y0:o.y,t:-i*.04})}   // a tiny freeze, and sparks that fly to the goal bar
+  if(G.daily&&G.daily.endless&&G.fight>0&&G.score>G.fight){G.fight=0;say(W/2,250,'New best!','#8fe0b0',44);play('win')}
   if(!G.daily&&!G.newBest&&G.best0>0&&G.score>G.best0){G.newBest=true;say(W/2,250,'New best!','#8fe0b0',44);play('win')}
 shards(o.x,o.y,K.bits,how==='burst'?9:15,o.k==='trophy'?1.4:1);play(K.snd);
   if(how!=='burst'){G.fizz=Math.min(100,G.fizz+(how==='chain'?6:how==='zap'?3:K.pts>=10?(hard()?9:12):0));G.shake=Math.max(G.shake,.4)}
   if(p)points(o,p);else if(how==='hand'&&o.k==='can')say(o.x,o.y-38,'Clang!','#fff',24);
   if(K.bad&&how==='hand'){G.sticky=true;G.tro=0;say(o.x,o.y+34,'Broken! Your next throw is slow','#ffd23f',24)}
   if(o.k==='jackpot'){G.triple++;G.slow=.15;G.shake=1.2;const ly=o.y>330?200:430;say(W/2,ly,'Jackpot!','#ffd23f',56);say(W/2,ly+44,'Your next throw sends 3 bottles','#fff',24);shards(o.x,o.y,K.bits,30,1.5)}
-  if(o.k==='trophy'){if(!G.daily)G.cups++;G.slow=.22;G.shake=2.8;G.punch=1;buzz(45);shards(o.x,o.y,K.bits,34,1.9);play('burst');const ly=o.y>390?270:o.y>290?150:440;
-    if(!G.daily){const n=G.cups;if(n===2)ignite(ly,'2 trophies hit!');else if(n%2)pick(ROWS).queue.unshift({k:'trophy'});if(n>3){G.cups=0;G.hands=HELP;tally('two');play('ignite')}if(n>2)G.tip={n,t:0,l:1.6,y:clamp(ly<300?ly+210:ly-200,ROWS[0].y+20,CTR-150)}}
+  if(o.k==='trophy'){if(!solo())G.cups++;G.slow=.22;G.shake=2.8;G.punch=1;buzz(45);shards(o.x,o.y,K.bits,34,1.9);play('burst');const ly=o.y>390?270:o.y>290?150:440;
+    if(!solo()){const n=G.cups;if(n===2)ignite(ly,'2 trophies hit!');else if(n%2)pick(ROWS).queue.unshift({k:'trophy'});if(n>3){G.cups=0;G.hands=HELP;tally('two');play('ignite')}if(n>2)G.tip={n,t:0,l:1.6,y:clamp(ly<300?ly+210:ly-200,ROWS[0].y+20,CTR-150)}}
     else if(how!=='burst'&&!G.fire){                     // two trophies without a miss in between light the next throw
       if(++G.tro>1){G.tro=0;ignite(ly,'2 trophies hit!')}
       else{pick(ROWS).queue.unshift({k:'trophy'});say(W/2,ly,'One more trophy for a fire throw!','#ffd23f',24)}}}
   if(o.k==='vase'&&how!=='burst'&&++G.pots>2){G.pots=0;ignite(o.y>390?270:o.y>290?150:420,'3 purple pots hit!')}
   if(o.k==='bell'||o.k==='rbell')dinner(o,o.k==='rbell');
   if(o.k==='rcan'){tally('rcan');if(how!=='burst'){G.slow=.16;G.shake=1.4;const ly=o.y>390?270:o.y>290?150:420;say(W/2,ly,'Rainbow can!','#ffd23f',52);zap(o.x,o.y,6)}}
-  if(o.k==='chest'){tally('chest');save.coins+=15;keep();G.slow=.2;G.shake=2;buzz(45);shards(o.x,o.y,K.bits,44,2);const ly=o.y>390?270:o.y>290?150:430;say(W/2,ly,'Treasure!','#ffd23f',52);say(W/2,ly+42,'+15 coins','#8ff0b5',26)}
+  if(o.k==='chest'){tally('chest');save.coins+=15;keep();G.slow=.2;G.shake=2;buzz(45);shards(o.x,o.y,K.bits,44,2);const ly=o.y>390?270:o.y>290?150:430;say(W/2,ly,'Treasure!','#ffd23f',52);if(o.rich)G.bottles+=2;say(W/2,ly+42,o.rich?'+15 coins, +2 bottles':'+15 coins','#8ff0b5',26)}
   if(K.fly&&how!=='burst')G.fly.push({k:o.k,x:o.x,y:o.y,vx:(o.x<W/2?1:-1)*rnd(420,560),vy:-80,a:0,w:12,l:1.1,hits:1});
 }
 /* rainbow lightning: jumps to the nearest prizes and hits them all. It never touches a cat, a bomb or anything broken */
@@ -911,7 +931,7 @@ function land(s){                                   // a thrown bottle reaches t
   const kitty=!s.safe&&!shield&&G.things.find(o=>o.k==='cat'&&!o.wake&&near(o)<o.r+3);
   if(kitty&&G.shield>0){G.shield--;kitty.wake=1.2;G.row=0;G.shake=1;play('guard');play('mew',kitty.coat);shards(kitty.x,kitty.y,['#8fe0ff','#fff','#3fc0ff'],26,1.2);say(W/2,kitty.y>390?270:430,'Your shield saved you!','#8fe0ff',40);return}
   if(kitty){kitty.dead=1;G.fly.push({k:'cat',coat:kitty.coat,own:kitty.own,x:kitty.x,y:kitty.y+20,vx:x<W/2?150:-150,vy:-560,a:0,w:0,l:2.2});G.jumped=!!kitty.pz||(kitty.pose==='hop'&&kitty.h>=0);G.slow=.5;G.shake=.4;G.bits=G.bits.filter(b=>b.splat||b.l<.45);for(let i=0;i<34;i++){const a=rnd(0,TAU),v=rnd(60,330);G.bits.push({drop:1,x:kitty.x,y:kitty.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-170,s:rnd(3,8),a:0,w:0,l:rnd(.6,1.1),f:pick(['#bfe9ff','#e9f8ff',b[0]])})}play('soak',kitty.coat);say(clamp(kitty.x,120,W-120),kitty.y-54,'Sploosh!','#ffd23f',36);finish('cat',kitty.own);return}
-  const hit=G.things.filter(o=>o.k!=='cat'&&near(o)<o.r+(shield?13:10)&&!(s.safe&&(KIND[o.k].bad||o.k==='bomb')));if(s.slow==='fire')for(const o of hit)if(o.k==='chest')o.hp=1;else if(o.dome){o.dome=0;count('dome');tally('dome')}
+  const hit=G.things.filter(o=>o.k!=='cat'&&near(o)<o.r+(shield?13:10)&&!(s.safe&&(KIND[o.k].bad||o.k==='bomb')));if(s.slow==='fire')for(const o of hit)if(o.k==='chest'){if(!o.shield)o.hp=1}else if(o.dome){o.dome=0;count('dome');tally('dome')}
   const good=hit.some(o=>KIND[o.k].pts>=10),bad=hit.some(o=>KIND[o.k].bad);
   if(good&&!s.safe||s.slow==='fire'&&good){G.row++;most('row',G.row);if(G.daily&&G.daily.k==='row')G.got=G.row;play('note',G.row);buzz(12);const w={3:'Nice!',5:'Great!',8:'Superb!',12:'Unstoppable!'}[G.row];if(w)say(W/2,440,w+' '+G.row+' in a row','#fff',34);if(!save.learn&&!G.lv&&G.row>1){save.learn=1;keep()}}
   else if(!s.safe&&(bad||!hit.length)){if(!bad)say(x,y-20,G.lv||save.learn?'Miss':'Missed. Aim a little ahead','#fff',22);G.row=0;if(G.daily&&G.daily.k==='row')G.got=0}
@@ -981,45 +1001,48 @@ const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function results(){
   const w=G.why,d=G.daily,ok=w==='clear',last=G.lv===END,won=ok&&last&&!d,on=ok&&!last&&!d,n=G.lv+1,need=L().goal-G.got,q=save.run;let left=0;G.mode='end';
   let add=0,best=false,note='';
-  if(d){if(ok&&save.day!==today()){const back=save.day===today()-1;save.st.streak=back?(save.st.streak||0)+1:1;save.day=today();tally('days');add=25+5*Math.min(5,save.st.streak);note=`Streak: ${plural(save.st.streak,'day')}. A new challenge comes tomorrow.`}else note=ok?'Already done today. A new one comes tomorrow.':'You can try again as often as you like today.'}
+  const e=d&&d.endless,K=save.king;let hit=false;
+  if(e){hit=G.score>K.score;add=Math.floor(G.score/60);most('round',G.round);K.round=Math.max(K.round,G.round);K.score=Math.max(K.score,G.score)}
+  else if(d){if(ok&&save.day!==today()){const back=save.day===today()-1;save.st.streak=back?(save.st.streak||0)+1:1;save.day=today();tally('days');add=25+5*Math.min(5,save.st.streak);note=`Streak: ${plural(save.st.streak,'day')}. A new challenge comes tomorrow.`}else note=ok?'Already done today. A new one comes tomorrow.':'You can try again as often as you like today.'}
   else{add=Math.max(0,Math.floor((G.score-G.base)/20));best=G.score>save.top;save.far=Math.max(save.far,n+(on?1:0));save.top=Math.max(save.top,G.score);
-    if(won){tally('wins');save.run=newRun(0)}else if(ok)save.run={...newRun(n,G.score,G.hands,G.cups),mark:CP(n)===n?G.score:q.mark};
+    if(won){tally('wins');tally('king');save.hat=Math.max(save.hat,3);save.run=newRun(0)}else if(ok)save.run={...newRun(n,G.score,G.hands,G.cups),mark:CP(n)===n?G.score:q.mark};
     else{left=--q.tries;q.score=G.base;q.hands=G.hands;q.cups=G.cups;G.tro=G.pots=G.fire=G.triple=0;if(!left)save.run=newRun(CP(G.lv),q.mark,G.hands,G.cups)}}
   save.coins+=add;const got=grant();keep();
   $('why').textContent=ok?(d?'Challenge done!':won?'You did it!':`Level ${n} done!`):w==='cat'?(G.own?'You hit your cat!':'You hit a cat!'):w==='time'?"Time's up!":'No bottles left!';
-  const fresh=on&&placeOf(n)!==placeOf(n-1)?PLACES[placeOf(n)].n:'';drawPic(on?LEVELS[n].ic:ok?'trophy':w==='cat'?'wet':'faulty',on?placeOf(n):-1);
-  $('msg').innerHTML=on?`<b>${fresh?`Welcome to ${fresh}!`:`Next: ${LEVELS[n].n}`}</b><br>${LEVELS[n].news}`:won?`You finished all 25 levels with ${G.score} points. You are the new cat king!`:d&&ok?note:d?`You got ${Math.min(G.got,d.goal)} of ${d.goal}. ${note}`:w==='cat'?'':`${plural(need,'more '+(L().k?UNIT[L().k].replace(/s$/,'').replace(/ie$/,'y'):'point'))} needed`;
-  $('sum').hidden=!!d;$('sum').innerHTML=d?'':(on?'':`<div class="tot"><b>${G.score}</b> <em>${best?'New best!':'points'}</em>${ok?'':`<span class="tries">${[0,1,2].map(i=>`<i class="${i<left?'on':''}"></i>`).join('')}<b>${left?(left>1?left+' tries':'1 try')+' left':'No tries left'}</b></span>`}</div>`)+path(on?n+1:n,ok?n:n-1);
+  const fresh=on&&placeOf(n)!==placeOf(n-1)?PLACES[placeOf(n)].n:'';drawPic(on?LEVELS[n].ic:won?'king':ok?'trophy':w==='cat'?'wet':'faulty',on?placeOf(n):-1);
+  $('msg').innerHTML=on?`<b>${fresh?`Welcome to ${fresh}!`:`Next: ${LEVELS[n].n}`}</b><br>${LEVELS[n].news}`:won?`You beat all 25 levels! Your cat now wears the crown.<br><b>Endless mode is open. How far can you go?</b>`:e?`You reached <b>round ${G.round}</b> with <b>${G.score}</b> points.<br>${hit?'<b>That is your new best!</b>':`Your best: round ${K.round}, ${K.score} points`}`:d&&ok?note:d?`You got ${Math.min(G.got,d.goal)} of ${d.goal}. ${note}`:w==='cat'?'':`${plural(need,'more '+(L().k?UNIT[L().k].replace(/s$/,'').replace(/ie$/,'y'):'point'))} needed`;
+  $('sum').hidden=!!d;$('sum').innerHTML=d?'':(on?'':`<div class="tot"><b>${G.score}</b> <em>${best?'New best!':'points'}</em>${ok?'':`<span class="tries">${[0,1,2].slice(0,TRY(n-1)).map(i=>`<i class="${i<left?'on':''}"></i>`).join('')}<b>${left?(left>1?left+' tries':'1 try')+' left':'No tries left'}</b></span>`}</div>`)+path(on?n+1:n,ok?n:n-1);
   $('msg').hidden=!$('msg').innerHTML;
-  G.added=add;kit('d1');
+  G.added=add;kit('d1');if(won){$('d1').hidden=true;$('end').classList.remove('many')}
   $('gain').innerHTML=got.length?got.map(a=>`<div class="won"><b>New award: ${a[0]}</b> +${a[4]} coins</div>`).join(''):d&&!ok?'':'';
-  $('next').textContent=on?`Play level ${n+1}`:d?(ok?'Back to the menu':'Try again'):won?'Play from the start':left?'Try again':`Go to level ${save.run.lv+1}`;
-  $('tomenu').hidden=d&&ok;$('again1').hidden=!!d||won||!save.run.lv;ask();
+  $('next').textContent=on?`Play level ${n+1}`:e?'Play again':d?(ok?'Back to the menu':'Try again'):won?'Play endless mode':left?'Try again':`Go to level ${save.run.lv+1}`;
+  G.won=won;$('tomenu').hidden=d&&ok;$('again1').hidden=!!d||won||!save.run.lv;ask();
   shop();show();$('next').focus({preventScroll:true});$('end').scrollTop=0}
 function menu(){const d=daily(),did=save.day===today(),k=save.day>=today()-1?save.st.streak||0:0;
   const q=save.run;$('where').innerHTML=save.st.games?path(q.lv+1,q.lv)+`<div class="tot"><b>${save.top}</b> best score<span>Furthest: level ${save.far}</span></div>`:'';
   $('play').textContent=q.lv?`Play level ${q.lv+1}`:'Play';$('anew').hidden=!q.lv;ask();
   $('today').innerHTML=`<b>Today: ${d.t}</b><span>${did?`Done. Streak: ${plural(k,'day')}`:`Win ${25+5*Math.min(5,k+1)} coins${k?`. Streak: ${plural(k,'day')}`:''}`}</span>`;
+  $('endless').hidden=!crowned()&&save.far<18;$('endless').disabled=!crowned();$('endless').innerHTML=`<b>Endless mode</b><span>${!crowned()?'Beat level 25 to open it':save.king.round?`Best: round ${save.king.round}, ${save.king.score} points`:'New! How far can you go?'}</span>`;
   $('toawards').textContent=`Awards ${save.won.length}/${AWARDS.length}`;shop()}
 function awards(){$('alist').innerHTML=AWARDS.map(a=>{const v=Math.min(value(a[2]),a[3]),y=save.won.includes(a[0]);return`<li class="${y?'yes':''}"><b>${a[0]}</b><span>${y?'Done':`${v} of ${a[3]}`}</span><small>${a[1]}. ${a[4]} coins</small><div><i style="width:${v/a[3]*100}%"></i></div></li>`}).join('')}
 /* helpers, right on the result and pause cards. Small and quiet, so that the red button stays the clear next step */
 const WARES=()=>UPS.filter(u=>u.k!=='hand'||TEST||save.hand||save.far>17);   // a steadier hand is only useful once fizz shakes it
 const midLevel=()=>G.mode==='pause'&&!G.daily;
 function helpRow(h,long){
-  const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,all=busy?h.max:n+used,full=all>=h.max,short=h.cost-save.coins,price=`<i class="coin"></i><strong>${h.cost}</strong> `;
-  const line=busy?`Helping: ${plural(hands,'hit')} left`:n&&full?price+'Added':full?'Used in this level':short>0&&!n?`${plural(short,'more coin')} needed`:price+h.tip;
-  return`<div class="hr${n?' on':''}"><canvas width="124" height="148" aria-hidden="true"></canvas><div class="ht"><b>${h.name}</b><span>${line}</span></div><div class="step" role="group" aria-label="${h.name}"><button data-less="${h.k}" ${n?'':'disabled'} aria-label="Remove one ${h.one}, get ${h.cost} coins back"><i></i></button><span aria-label="${all} of ${h.max}">${all}/${h.max}</span><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one ${h.one} for ${h.cost} coins"><i class="plus"></i></button></div>${long?`<p>${h.what}</p>`:''}</div>`}
+  const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,all=busy?most1(h):n+used,full=all>=most1(h)||noMore()||locked(h),short=costOf(h)-save.coins,price=`<i class="coin"></i><strong>${costOf(h)}</strong> `;
+  const line=locked(h)?`Opens at level ${h.at}`:!n&&!busy&&noMore()&&all<most1(h)?'You already have 3 helpers':busy?`Helping: ${plural(hands,'hit')} left`:n&&full?price+'Added':full?'Used in this level':short>0&&!n?`${plural(short,'more coin')} needed`:price+h.tip;
+  return`<div class="hr${n?' on':''}"><canvas width="124" height="148" aria-hidden="true"></canvas><div class="ht"><b>${h.name}</b><span>${line}</span></div><div class="step" role="group" aria-label="${h.name}"><button data-less="${h.k}" ${n?'':'disabled'} aria-label="Remove one ${h.one}, get ${costOf(h)} coins back"><i></i></button><span aria-label="${all} of ${most1(h)}">${all}/${most1(h)}</span><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one ${h.one} for ${costOf(h)} coins"><i class="plus"></i></button></div>${long?`<p>${locked(h)?`Opens at level ${h.at}. `:''}${late()?h.what.replace(/ You can add up to \d\./,''):h.what}</p>`:''}</div>`}
 const helpers=(e,long)=>{e.innerHTML=open().map(h=>helpRow(h,long)).join('');e.querySelectorAll('canvas').forEach((x,i)=>icon(x.getContext('2d'),open()[i].k))};
 /* the helper that would have saved the last try, if you can pay for it */
-function best(end){const w=end?G.why:G.bottles<4?'out':G.left<10?'time':'';for(const k of{cat:['shield','fish','hand2'],out:['glass','fire'],time:['time','hand2','fire'],clear:['hand2','fire']}[w]||['fire','hand2']){const h=open().find(h=>h.k===k);if(h&&!save.kit[k]&&save.coins>=h.cost&&!(midLevel()&&G.used[k]>=h.max)&&!(k==='hand2'&&(midLevel()?G.hands:save.run.hands)>0))return k}return''}
+function best(end){const w=end?G.why:G.bottles<4?'out':G.left<10?'time':'';for(const k of{cat:['shield','fish','hand2'],out:['glass','fire'],time:['time','hand2','fire'],clear:['hand2','fire']}[w]||['fire','hand2']){const h=open().find(h=>h.k===k);if(h&&!locked(h)&&!noMore()&&!save.kit[k]&&save.coins>=costOf(h)&&!(midLevel()&&G.used[k]>=most1(h))&&!(k==='hand2'&&(midLevel()?G.hands:save.run.hands)>0))return k}return''}
 function tile(h,top){
-  const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,full=busy||n+used>=h.max,short=h.cost-save.coins;
-  return`<div class="tile${n?' on':''}${top?' top':''}${!n&&(full||short>0)?' off':''}">${top?'<em>Try this!</em>':n?`<em>${n>1?n+' added':'Added'}</em>`:''}<canvas width="124" height="148" aria-hidden="true"></canvas><b>${h.name}</b><span>${busy?plural(hands,'hit')+' left':h.tip}</span>${n?`<div class="two"><button data-less="${h.k}" aria-label="Remove one ${h.one}, get ${h.cost} coins back"><i></i></button><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one more ${h.one} for ${h.cost} coins"><i class="plus"></i></button></div>`:`<button class="buy" data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="${full?h.name+' is already in use':short>0?`${h.name}: you need ${plural(short,'more coin')}`:`Add one ${h.one} for ${h.cost} coins`}">${full?busy?'Helping':'Used':`<i class="coin"></i>${h.cost}`}</button>`}</div>`}
+  const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,lock=locked(h),max3=!n&&!used&&!busy&&!lock&&noMore(),full=busy||lock||n+used>=most1(h)||noMore(),short=costOf(h)-save.coins;
+  return`<div class="tile${n?' on':''}${top?' top':''}${!n&&(full||short>0)?' off':''}">${top?'<em>Try this!</em>':n?`<em>${n>1?n+' added':'Added'}</em>`:''}<canvas width="124" height="148" aria-hidden="true"></canvas><b>${h.name}</b><span>${busy?plural(hands,'hit')+' left':h.tip}</span>${n?`<div class="two"><button data-less="${h.k}" aria-label="Remove one ${h.one}, get ${costOf(h)} coins back"><i></i></button><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one more ${h.one} for ${costOf(h)} coins"><i class="plus"></i></button></div>`:`<button class="buy" data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="${lock?`${h.name} opens at level ${h.at}`:max3?'You already have 3 helpers':full?h.name+' is already in use':short>0?`${h.name}: you need ${plural(short,'more coin')}`:`Add one ${h.one} for ${costOf(h)} coins`}">${full?busy?'Helping':lock?`Level ${h.at}`:max3?'Max 3':'Used':`<i class="coin"></i>${costOf(h)}`}</button>`}</div>`}
 function kit(id){const e=$(id);e.hidden=!!G.daily;if(G.daily)return;const end=id==='d1',H=open(),t=best(end);e.classList.toggle('many',H.length>4);$('end').classList.toggle('many',H.length>4);
-  e.innerHTML=`<div class="khead"><b>${end?`Get help for level ${save.run.lv+1}`:'Get help now'}</b><span><i class="coin"></i>${save.coins}${end&&G.added?` <small>+${G.added}</small>`:''}</span></div><div class="tiles">${H.map(h=>tile(h,h.k===t)).join('')}</div>`;e.querySelectorAll('canvas').forEach((x,i)=>icon(x.getContext('2d'),H[i].k))}
+  e.innerHTML=`<div class="khead"><b>${late()?`Pick ${FEW} helpers: ${Math.min(FEW,picked())} of ${FEW}`:end?`Get help for level ${save.run.lv+1}`:'Get help now'}</b><span><i class="coin"></i>${save.coins}${end&&G.added?` <small>+${G.added}</small>`:''}</span></div><div class="tiles">${H.map(h=>tile(h,h.k===t)).join('')}</div>`;e.querySelectorAll('canvas').forEach((x,i)=>icon(x.getContext('2d'),H[i].k))}
 /* plus and minus: coins move at once, and the helper itself starts with the level (or when you continue after a pause) */
-function change(k,d){const h=HELPERS.find(h=>h.k===k),n=save.kit[k];if(d<0?!n:save.coins<h.cost||n+(midLevel()?G.used[k]:0)>=h.max)return;
-  save.kit[k]+=d;save.coins-=d*h.cost;keep();shop();kit('d1');kit('d2');wake();play(d>0?'ding':'tock')}
+function change(k,d){const h=HELPERS.find(h=>h.k===k),n=save.kit[k];if(d<0?!n:locked(h)||noMore()||save.coins<costOf(h)||n+(midLevel()?G.used[k]:0)>=most1(h))return;
+  save.kit[k]+=d;save.coins-=d*costOf(h);keep();shop();kit('d1');kit('d2');wake();play(d>0?'ding':'tock')}
 function useKit(){const k=save.kit;if(k.hand2)G.hands=HELP;if(k.fish)feed(FISH);G.bottles+=k.glass;if(k.fire){G.fire+=k.fire;G.sticky=false;play('ignite')}G.left+=MORE*k.time;G.shield+=k.shield;G.rain+=k.rain;if(k.ice){G.ice=FREEZE;play('freeze')}for(const i in k){G.used[i]+=k[i];k[i]=0}keep()}
 function buy(k){const u=UPS.find(u=>u.k===k),l=save[k];if(l>=u.max||save.coins<u.cost(l))return;save.coins-=u.cost(l);save[k]++;if(k==='clock'&&midLevel())G.left+=2;
   keep();shop();kit('d1');kit('d2');$('told').textContent=u.done(l+1);wake();play('ding')}
@@ -1053,8 +1076,8 @@ function rules(dt){                                 // the special rules of each
   ROWS.forEach((r,i)=>{
     if(has('switch')){r.turn-=dt;r.warn=r.turn<.9?1:0;if(r.turn<=0){r.d*=-1;r.turn=rnd(4.5,6.5);r.gap=90;play('tock')}}else r.warn=0;
     if(has('jerk')){const q=(G.clock+i*.9)%2.7;r.m=q<1.7?1.45*Math.min(1,q/.2):Math.max(0,1.45-(q-1.7)*8)}else if(has('slide')){const v=Math.sin(G.clock*1.05+i*1.4)*1.75,d=v<0?-1:1;if(d!==r.d){r.d=d;r.gap=70}r.m=Math.max(.05,Math.abs(v))}else r.m=1});
-  for(const[k,a,b]of[['rcan',11,15],['rbell',17,23],['chest',16,22]])if(has(k)&&(G.when[k]-=dt)<0){G.when[k]=rnd(a,b);   // rare things: the rainbow can only ever comes along the fast top shelf
-    if(!(k==='rbell'&&G.dinner>0)&&!G.things.some(o=>o.k===k)){(k==='rcan'?ROWS[0]:k==='rbell'?ROWS[rnd(0,2)|0]:pick(ROWS)).queue.unshift({k});if(!save.seen[k]){save.seen[k]=1;say(W/2,440,{rcan:'A rainbow can! Hit it!',rbell:'The royal bell! Hit it!',chest:'A treasure chest! Hit it 3 times!'}[k],'#ffd23f',32)}}}
+  for(const[k,a,b]of[['rcan',11,15],['rbell',17,23],['chest',16,22]])if(has(k)&&(G.when[k]-=dt)<0){G.when[k]=k==='chest'&&L().ch?rnd(...L().ch):rnd(a,b);   // rare things: the rainbow can only ever comes along the fast top shelf
+    if(!(k==='rbell'&&G.dinner>0)&&!G.things.some(o=>o.k===k)){(k==='rcan'?ROWS[0]:k==='rbell'?ROWS[rnd(0,2)|0]:pick(ROWS)).queue.unshift(k==='chest'&&L().armor?{k,shield:1}:{k});const m=k==='chest'&&L().armor?'armor':k;if(!save.seen[m]){save.seen[m]=1;say(W/2,440,{rcan:'A rainbow can! Hit it!',rbell:'The royal bell! Hit it!',chest:'A treasure chest! Hit it 3 times!',armor:'Shielded treasure! Break the shield first!'}[m],'#ffd23f',32)}}}
   if(has('bubble')&&(G.when.bubble-=dt)<0){G.when.bubble=rnd(1.9,2.9);const x=rnd(70,W-70);put1({k:pick(['vase','teapot','plate','melon','vase','teapot','trophy']),bub:1,vy:rnd(70,96),bx:x,r:42},x,-1)}
   const dark=has('dark')&&(G.trick==='dark'||(G.clock+4)%7.5>3);G.dim+=((dark?1:0)-G.dim)*(1-Math.exp(-dt*5));
   if(has('wind')){                                // G.air: 0 calm, 1 warning sign, 2 blowing
@@ -1106,7 +1129,7 @@ function step(dt,real){
     if(steal()&&!s.guard&&!s.safe&&s.t>.6&&s.t<1&&G.mode==='play'){const[x,y]=arc({x:s.x0,y:s.y0},{x:s.x1,y:s.y1},s.t);if(G.things.some(o=>o.k==='cat'&&!o.wake&&(o.pz||(o.pose==='hop'&&o.h>=0))&&Math.hypot(o.x-x,o.y-y)<30)){s.x1=x;s.y1=y;s.t=1}} // a leaping cat can meet the bottle in the air
     if(s.t>=1){s.dead=1;land(s)}}G.shots=G.shots.filter(s=>!s.dead);
   for(const f of G.fly){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.hits?420:1300)*dt;f.a+=f.w*dt;f.l-=dt;if(f.hits&&G.mode==='play')for(const o of G.things)if(!o.dead&&o.k!=='cat'&&Math.hypot(o.x-f.x,o.y-f.y)<o.r+24)smash(o,'chain')}
-  if(G.mode==='play'){if(G.got>=l.goal){say(W/2,430,G.daily?'Challenge done!':G.lv===END?'You did it!':'Level done!','#fff',50);finish('clear');for(let i=0;i<4;i++)shards(rnd(40,W-40),rnd(120,400),['#ffd23f','#ff5a72','#8fe0b0','#fff'],22,1.3)}
+  if(G.mode==='play'){if(G.got>=l.goal&&G.daily&&G.daily.endless)nextRound();else if(G.got>=l.goal){say(W/2,430,G.daily?'Challenge done!':G.lv===END?'You did it!':'Level done!','#fff',50);finish('clear');for(let i=0;i<4;i++)shards(rnd(40,W-40),rnd(120,400),['#ffd23f','#ff5a72','#8fe0b0','#fff'],22,1.3)}
     else if(G.left<=0&&!G.shots.length)finish('time');
     else if(!G.bottles&&!G.triple&&!G.fire&&!G.rain&&!G.shots.length&&!G.fly.some(f=>f.hits))finish('out')}
   if(G.mode==='play'&&!G.lv&&!G.daily&&!save.learn){const ok=o=>o&&!o.dead&&o.x>60&&o.x<W*.72;if(!ok(G.coach))G.coach=G.things.filter(o=>o.row===ROWS.length-1&&KIND[o.k].pts>=10&&ok(o)).sort((p,q)=>p.x-q.x)[0]||null}else G.coach=null;
@@ -1222,6 +1245,7 @@ function draw(){
     if(o.k==='cat'){const[C,look]=catAt(o),f=(o.gy??ROWS[o.row].y)-o.y;if(o.pose==='sleep'){kitty(c,'sleep',C,G.t+o.p,o.own);c.fillStyle='#fff';c.font='400 19px "Lilita One",sans-serif';const z=(G.t*.6+o.p)%1;c.globalAlpha=1-z;c.fillText('z',-46-z*8,-20-z*20);c.globalAlpha=1}else{c.translate(0,f);const up=o.pz||(o.pose==='hop'&&o.h>=0);if(o.pose==='hop'&&!up&&o.h>-.4)c.scale(1.12,.82);kitty(c,up?'jump':o.pose==='hop'?'sit':o.pose,C,G.t+o.p,o.own,look,o.dir)}}
     else{const v=live?ghost(o):1;if(o.s)c.scale(o.s,o.s);if(o.bub)c.scale(.78,.78);if(o.jolt)c.rotate(Math.sin(o.jolt*26)*.13*o.jolt);if(['rcan','rbell','chest'].includes(o.k)){const q=calm?0:G.t;for(let i=0;i<5;i++){const a=q*1.3+i*TAU/5,w=.6+.4*Math.sin(q*6+i*2);star(c,Math.cos(a)*56,-4+Math.sin(a)*52,15*w,a,INK);star(c,Math.cos(a)*56,-4+Math.sin(a)*52,11*w,a,o.k==='rcan'?KIND.rcan.bits[i]:'#ffe25a')}}
       if(v<1)c.globalAlpha=v;item(c,o.k,G.t+o.p);if(o.dome)dome(c,KIND[o.k].lift);if(v<1)c.globalAlpha=1;if(o.bub){c.scale(1/.78,1/.78);bubble(c,G.t+o.p)}
+      if(o.shield){c.save();c.scale(1.14,1.14);circ(c,0,-3,54,'rgb(80 190 255/.1)');c.translate(0,-3);bubble(c,G.t);c.restore();shieldPic(c,0,10,.56)}
       if(o.k==='chest'){const h=o.hp??3;for(let i=0;i<3;i++){circ(c,-17+i*17,-49,8,INK);circ(c,-17+i*17,-49,5,i<h?'#ff2e55':'#fff')}}}c.restore()}
   if(live&&G.mode==='play'&&G.lv<1){                  // target and dotted path: level 1 only
     const p=point(),a=from();if(G.bottles)for(let i=1;i<12;i++){const[x,y]=arc(a,p,i/12);circ(c,x,y,5.5,'rgb(43 17 69/.6)');circ(c,x,y,3.6,'#fff')}
@@ -1244,7 +1268,7 @@ function draw(){
   for(const q of G.orbs)if(q.t>0){const e=q.t*q.t,gx=W*clamp(G.got/L().goal,.04,.96),gy=(G.gt||80)-8;circ(c,q.x+(gx-q.x)*e,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30,6*(1-e*.4),'#8fe0b0');circ(c,q.x+(gx-q.x)*e-1.5,q.y+(gy-q.y)*e-Math.sin(q.t*Math.PI)*30-1.5,2.4,'#fff')}
   if(live&&G.ice>0)frost(vh);
   if(live&&G.shield>0&&G.low){const q=G.low,side=q.x+q.w+250<W-190,x=(side?q.x+q.w+12:q.x)+160,y=side?q.y+q.h/2:q.y-19;box(c,x,y-16,56,32,16,'#d9f4ff');shieldPic(c,x+17,y,.44);c.fillStyle=INK;c.font='400 19px "Lilita One",sans-serif';c.textAlign='center';c.fillText(G.shield,x+40,y+7)}
-  if(live){stars(vh);inferno(vh);if(!G.daily&&G.low){const q=G.low,side=q.x+q.w+(G.shield>0?250:170)<W-190,x=side?q.x+q.w+12:q.x,y=side?q.y+q.h/2:q.y-19,hot=G.cups===3;handPic||(handPic=sheet(124,148),icon(handPic.getContext('2d'),'hand2'));box(c,x,y-16,152,32,16,hot?'#ffd23f':'rgb(43 17 69/.88)');for(let i=0;i<4;i++){c.save();c.globalAlpha=i<G.cups?1:.28;c.translate(x+17+i*26,y);const k=.31*(hot&&i===3&&!calm?1+.2*Math.sin(G.t*8):1);c.scale(k,k);item(c,'trophy');c.restore()}c.fillStyle=hot?INK:'#fff';c.fillRect(x+110,y-4,9,2.6);c.fillRect(x+110,y+1.6,9,2.6);c.drawImage(handPic,x+121,y-16,27,32)}}
+  if(live){stars(vh);inferno(vh);if(!solo()&&G.low){const q=G.low,side=q.x+q.w+(G.shield>0?250:170)<W-190,x=side?q.x+q.w+12:q.x,y=side?q.y+q.h/2:q.y-19,hot=G.cups===3;handPic||(handPic=sheet(124,148),icon(handPic.getContext('2d'),'hand2'));box(c,x,y-16,152,32,16,hot?'#ffd23f':'rgb(43 17 69/.88)');for(let i=0;i<4;i++){c.save();c.globalAlpha=i<G.cups?1:.28;c.translate(x+17+i*26,y);const k=.31*(hot&&i===3&&!calm?1+.2*Math.sin(G.t*8):1);c.scale(k,k);item(c,'trophy');c.restore()}c.fillStyle=hot?INK:'#fff';c.fillRect(x+110,y-4,9,2.6);c.fillRect(x+110,y+1.6,9,2.6);c.drawImage(handPic,x+121,y-16,27,32)}}
   if(live){if(G.hin>.02){const y=(1-G.hin)*330;c.save();c.translate(W,y);c.scale(-1,1);G.flip=1;hand(c);G.flip=0;c.restore();if(G.hands>0){const x=W-G.hand.x-36,z=G.hand.y+y-128;circ(c,x,z,23,INK);circ(c,x,z,19,'#fff');c.fillStyle=INK;c.font='400 24px "Lilita One",sans-serif';c.textAlign='center';c.fillText(G.hands,x,z+8)}}hand(c)}
   if(live&&G.fire){const z=W<700?24:30,x=W-(W<700?84:104),y=G.hand.y-172-(G.triple?32:0),t=G.fire>1?'Fire x'+G.fire:'Fire throw!';c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.strokeText(t,x,y);c.fillStyle='#ffd23f';c.fillText(t,x,y)}
   if(live&&G.rain>0&&!G.fire&&!G.triple){const z=W<700?24:30,x=W-(W<700?84:104),y=G.hand.y-172;c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.lineWidth=7;c.strokeStyle=INK;c.strokeText('Rainbow!',x,y);c.fillStyle='#ffd23f';c.fillText('Rainbow!',x,y)}
@@ -1256,7 +1280,7 @@ const last={};const put=(i,v)=>{if(last[i]!==v){last[i]=v;$(i).textContent=v}};
 function hud(){G.disp=G.disp>G.score||G.score-(G.disp||0)<1?G.score:(G.disp||0)+(G.score-(G.disp||0))*.22;put('score',Math.round(G.disp));if(G.gain){G.gain=0;if(!calm&&$('score').animate)$('score').animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}if(G.bump){G.bump=0;if(!calm&&$('goal').animate)$('goal').animate([{transform:'scale(1)'},{transform:'scale(1.03,1.35)'},{transform:'scale(1)'}],190)}const gh=innerHeight+'/'+innerWidth+(G.hands>0)+$('low').hidden; /* measure again once the bars are on screen */ if(last.gh!==gh){last.gh=gh;$('low').classList.toggle('mid',G.hands>0);const q=$('goal').getBoundingClientRect();if(q.height)G.gt=q.bottom/S;const w=$('low').getBoundingClientRect();if(w.height)G.low={x:w.left/S,y:w.top/S,w:w.width/S,h:w.height/S}}put('mult','x'+mult()+' points');put('time',Math.ceil(G.left)+'s');$('mid').classList.toggle('late',G.left<=8&&G.mode==='play');$('fill').style.transform=`scaleX(${G.fizz/100})`;$('got').style.transform=`scaleX(${Math.min(1,G.got/L().goal)})`;put('gtext',G.daily?`${G.daily.t}: ${Math.min(G.got,L().goal)} of ${L().goal}`:`Level ${G.lv+1}: ${Math.min(G.got,L().goal)} of ${L().goal} ${UNIT[task()]}`);
   if(last.n!==G.bottles){last.n=G.bottles;const n=Math.min(6,G.bottles);$('left').innerHTML='<i></i>'.repeat(n>4?1:n)+`<span class="num">${G.bottles}</span>`;$('left').classList.toggle('few',G.bottles<4);$('left').setAttribute('aria-label',G.bottles+' bottles left')}}
 let prev=0;
-G.tape=tape;G.band=band;G.record=record;G.today=today;G.vel=vel;G.level=level;G.beginDaily=beginDaily;G.days=DAILY;G.save=save;G.tick=(dt)=>step(dt,dt);G.toss=toss;G.burst=burst;G.begin=begin;G.ghost=ghost;G.zap=zap;G.useKit=useKit;G.cont=cont;G.LV=LEVELS;G.view=()=>({W,S,CTR,rows:ROWS.map(r=>r.y)});G.feed=feed;
+G.tape=tape;G.band=band;G.record=record;G.today=today;G.vel=vel;G.level=level;G.beginDaily=beginDaily;G.days=DAILY;G.save=save;G.tick=(dt)=>step(dt,dt);G.toss=toss;G.burst=burst;G.begin=begin;G.endless=beginEndless;G.roundUp=nextRound;G.ghost=ghost;G.zap=zap;G.useKit=useKit;G.cont=cont;G.LV=LEVELS;G.view=()=>({W,S,CTR,rows:ROWS.map(r=>r.y)});G.feed=feed;
 function loop(now){const real=Math.min(.04,(now-prev)/1000||0);prev=now;if(G.mode!=='pause'&&G.mode!=='end'&&!G.halt){G.slow=Math.max(0,G.slow-real);step(G.slow>0?real*.25:real,real);draw();hud()}requestAnimationFrame(loop)}
 
 /* ---------- input: press and drag to aim, let go to throw ---------- */
@@ -1269,7 +1293,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==cv){G.
 for(const n of['contextmenu','gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault());   // no long-press menu, pinch or double-tap zoom
 for(const n of['touchend','click'])document.addEventListener(n,()=>{wake();if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},{passive:true});   // iPhones silence a page after a call or app switch
 const pauseIt=()=>{if(G.mode==='play'){G.mode='pause';G.hold=false;$('restart').hidden=!G.daily;const t=save.run.tries;$('pinfo').textContent=G.daily?G.daily.t:`Level ${G.lv+1}: ${t>1?t+' tries left':'last try'}`;kit('d2');show();$('resume').focus()}},go=()=>{if(G.mode==='pause'){if(!G.daily)useKit();G.mode='play';show()}};
-$('play').onclick=()=>{wake();cont()};$('anew').onclick=e=>{if(ask(e.currentTarget)){wake();newGame()}};$('next').onclick=()=>{wake();G.daily?(G.why==='clear'?home():beginDaily()):begin(save.run.lv)};$('pause').onclick=pauseIt;$('resume').onclick=go;
+$('play').onclick=()=>{wake();cont()};$('anew').onclick=e=>{if(ask(e.currentTarget)){wake();newGame()}};$('next').onclick=()=>{wake();G.won||G.daily&&G.daily.endless?(G.won=false,beginEndless()):G.daily?(G.why==='clear'?home():beginDaily()):begin(save.run.lv)};$('endless').onclick=()=>{wake();beginEndless()};$('pause').onclick=pauseIt;$('resume').onclick=go;
 const ear=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${save.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9q2 3 0 6M20 6q4 6 0 12"/>'}</svg>`;$('mute').setAttribute('aria-pressed',save.mute)};
 $('mute').onclick=()=>{save.mute=!save.mute;keep();ear()};ear();
 $('again1').onclick=e=>{if(ask(e.currentTarget)){wake();newGame()}};
@@ -1281,7 +1305,7 @@ function listBar(){for(const[n,li,ba,sh]of[['store','list','bar','shelf'],['help
 $('read').addEventListener('scroll',listBar,{passive:true});new ResizeObserver(listBar).observe($('read'));
 $('list').addEventListener('scroll',listBar,{passive:true});new ResizeObserver(listBar).observe($('list'));
 const shut=()=>{G.shop='';menu();kit('d1');kit('d2');show()};for(const b of document.querySelectorAll('[data-shut]'))b.onclick=shut;$('today').onclick=()=>{wake();beginDaily()};$('tomenu').onclick=home;$('quit').onclick=home;
-$('toawards').onclick=()=>{G.shop='awards';awards();show();$('awards').scrollTop=0};$('tohelp').onclick=()=>{G.shop='help';guide();show();$('read').scrollTop=0;listBar()};$('restart').onclick=()=>{wake();beginDaily()};
+$('toawards').onclick=()=>{G.shop='awards';awards();show();$('awards').scrollTop=0};$('tohelp').onclick=()=>{G.shop='help';guide();show();$('read').scrollTop=0;listBar()};$('restart').onclick=()=>{wake();G.daily&&G.daily.endless?beginEndless():beginDaily()};
 
 addEventListener('keydown',e=>{if(G.mode==='play'&&(e.key===' '||e.key==='Enter')){e.preventDefault();toss();return}if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;if(G.shop){if(e.key==='Escape')shut()}else if(e.key==='p'||e.key==='Escape')G.mode==='pause'?go():pauseIt();else if(e.key==='m')$('mute').click();else if(e.key==='r'&&G.mode==='end')$('next').click()});
 if(TEST){save.coins=Math.max(save.coins,999);$('pickl').hidden=false;$('pickl').innerHTML=LEVELS.map((_,i)=>`<button data-l="${i}">${i+1}</button>`).join('')+'<button id="two">2 hands</button>';$('two').style.fontSize='13px';$('pickl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='two'){b.classList.toggle('on');return}wake();save.run=newRun(+b.dataset.l);save.run.hands=$('two').classList.contains('on')?HELP:0;cont()}}
@@ -1296,7 +1320,7 @@ addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener
 paint();level(0);G.aim={x:W/2,y:330};guide();logo();menu();document.fonts&&document.fonts.load('400 74px "Lilita One"').catch(()=>{}).then(()=>document.fonts.ready).then(()=>{guide();shop();logo()});show();requestAnimationFrame(loop);
 }
 </script>
-<script>(()=>{const V='e59abd8863';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
+<script>(()=>{const V='714b5f75ec';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
 const go=()=>{if(!next||!free())return;const u=new URL(location.href);if(u.searchParams.get('v')===next)return;u.searchParams.set('v',next);location.replace(u)};
 const ask=()=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();next=/^[0-9a-f]{10}$/.test(t)&&t!==V?t:'';go()}).catch(()=>{});
 if(location.protocol!=='file:'){ask();addEventListener('pageshow',e=>e.persisted&&ask());document.addEventListener('visibilitychange',()=>document.hidden||ask());setInterval(ask,300000);setInterval(go,5000)}})()</script>
