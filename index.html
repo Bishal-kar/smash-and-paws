@@ -21,6 +21,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #mult{white-space:nowrap}@media(max-width:360px){#low.ice:not(.mid) #fizzrow{padding-inline:7px}#low.ice:not(.mid) #fizzrow b{display:none}}
+#goal span{white-space:nowrap}@media(max-height:480px) and (max-width:640px){#goal span{font-size:10px}}
 </style>
 </head>
 <body>
@@ -256,6 +257,12 @@ const TEST=/[?&#]test/.test(location.href), KEY='fizzy-smash'+(TEST?'-test':'');
 const RESET=4, AWAY=3*36e5, FIRST={...save};   // a higher number makes every player start again from level 1, once
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if((save.reset|0)<RESET)save={...FIRST,seen:{},king:{round:0,score:0},mute:!!save.mute,v17:1,reset:RESET};
+{const n=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,Math.floor(v))):d,o=v=>v&&typeof v==='object'&&!Array.isArray(v),q=save;
+  for(const k in FIRST)if(q[k]===null||typeof q[k]!==typeof FIRST[k]||Array.isArray(q[k])!==Array.isArray(FIRST[k]))q[k]=Array.isArray(FIRST[k])?[]:o(FIRST[k])?{...FIRST[k]}:FIRST[k];
+  q.coins=n(q.coins,0,1e7,0);q.far=n(q.far,1,26,1);q.top=n(q.top,0,1e9,0);q.clock=n(q.clock,0,4,0);q.hand=n(q.hand,0,3,0);q.hat=n(q.hat,0,3,0);q.soda=n(q.soda,0,4,0);q.king.round=n(q.king.round,0,9999,0);q.king.score=n(q.king.score,0,1e9,0);
+  for(const k in q.st)q.st[k]=n(q.st[k],0,1e9,0);if(q.kit!==undefined){if(!o(q.kit))delete q.kit;else for(const k in q.kit)q.kit[k]=n(q.kit[k],0,3,0)}
+  if(q.run!==undefined){const u=q.run;if(!o(u)||!(u.lv>=0&&u.lv<25)||!(u.tries>0))delete q.run;else{u.lv=n(u.lv,0,24,0);u.tries=n(u.tries,1,3,3);for(const k of['score','mark','cups'])u[k]=n(u[k],0,1e9,0);u.cups=Math.min(3,u.cups);u.hands=n(u.hands,0,4,0)}}
+  if(typeof q.last!=='number'||q.last>Date.now()+6e4)delete q.last}
 let here=0;const keep=()=>{if(here)save.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 keep();
 const SODA=[['#ff5a72','#c9183a'],['#ff9d2e','#dd6500'],['#b06bff','#6d2bc9'],['#4fc0ff','#1667c9'],['#8fe04f','#2f9a1e']];
@@ -309,10 +316,10 @@ const LEVELS=[
   {speed:118,gap:[148,204],time:35,cats:2,climb:2,goal:1300,bottles:14,n:'Hot and dangerous',news:'Bombs take 5 seconds from you! <b>Only 3 helpers from here.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','guard','jerk','bomb','chest','rcan','rbell']},
   {speed:112,gap:[148,204],time:37,cats:2,climb:2,goal:1400,bottles:14,n:'Slippery ice',news:'The shelves slide both ways. After this, the hardest climb begins!',ic:'slide',ch:[9,13],f:['jack','chase','guard','dome','slide','chest','rcan','rbell']},
   {speed:126,gap:[150,206],time:31,cats:4,climb:2,goal:3200,bottles:14,n:'City of tricks',news:'<b>Only 2 helpers now.</b> The treasure gives you a giant snowball again!',ic:'mix',snow:1,mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','guard','mix','bomb','chest','rcan','rbell']},
-  {speed:128,gap:[150,206],time:28,cats:4,climb:2,goal:4000,bottles:14,n:'The treasure hall',news:'<b>Only 2 tries now.</b> Shielded treasure needs 4 hits.',ic:'chest',snow:1,ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
-  {speed:130,gap:[152,208],time:30,cats:4,climb:2,goal:3800,bottles:14,n:'The cat king',snow:1,news:'The last and hardest level. Only 2 tries to beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
+  {speed:128,gap:[150,206],time:28,cats:4,climb:2,goal:3800,bottles:14,n:'The treasure hall',news:'<b>Only 2 tries now.</b> Shielded treasure needs 4 hits.',ic:'chest',snow:1,ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
+  {speed:130,gap:[152,208],time:30,cats:4,climb:2,goal:4000,bottles:14,n:'The cat king',snow:1,news:'The last and hardest level. Only 2 tries to beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
 /* wide screens show more prizes at once, so the goal is a little higher there */
-const WIDE=[0,0,0,0,0,0,0,0,0,780,850,800,1150,1200,1650,1900,4300,1800,2000,1900,2000,2200,4600,4800,4800];
+const WIDE=[0,0,0,0,0,0,0,0,0,780,850,800,1150,1200,1650,1900,4300,1800,2000,1900,2000,2200,4600,4800,5000];
 const TRY=n=>n>22?2:3;   // tries at a level: 2 for the last two
 const END=LEVELS.length-1, CPS=[0,4,8,12,14,16,17,21], CP=n=>Math.max(...CPS.filter(c=>c<=n));   // checkpoints: levels 1, 5, 9, 13, 15, 17, 18 and 22
 const task=()=>G.daily?G.daily.k:L().k||'points', UNIT={points:'points',vase:'purple pots',trophy:'trophies',dome:'domes',tiny:'tiny things'};
@@ -1411,7 +1418,8 @@ function paintAll(){
   c.textAlign='center';c.lineJoin='round';for(const w of G.words){c.globalAlpha=clamp(w.a*2,0,1);let z=w.z;c.font=`400 ${z}px "Lilita One",sans-serif`;let m=c.measureText(w.s).width;if(m>W-28){z*=(W-28)/m;m=W-28;c.font=`400 ${z}px "Lilita One",sans-serif`}const x=clamp(w.x,m/2+12,W-m/2-12);c.lineWidth=9;c.strokeStyle=INK;c.strokeText(w.s,x,w.y);c.fillStyle=w.f;c.fillText(w.s,x,w.y)}c.globalAlpha=1;if(live)drawPoints();if(live&&G.tip)drawTip()
 }
 const last={};const put=(i,v)=>{if(last[i]!==v){last[i]=v;$(i).textContent=v}};
-function hud(){iceButton();const lk=lookOf(G.place);if(last.look!==lk){last.look=lk;document.body.dataset.look=lk}G.disp=G.disp>G.score||G.score-(G.disp||0)<1?G.score:(G.disp||0)+(G.score-(G.disp||0))*.22;put('score',Math.round(G.disp));if(G.gain){G.gain=0;if(!calm&&$('score').animate)$('score').animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}if(G.bump){G.bump=0;if(!calm&&$('goal').animate)$('goal').animate([{transform:'scale(1)'},{transform:'scale(1.03,1.35)'},{transform:'scale(1)'}],190)}const gh=innerHeight+'/'+innerWidth+(G.hands>0)+$('low').hidden; /* measure again once the bars are on screen */ if(last.gh!==gh){last.gh=gh;$('low').classList.toggle('mid',G.hands>0);const q=$('goal').getBoundingClientRect();if(q.height)G.gt=q.bottom/S;const w=$('low').getBoundingClientRect();if(w.height)G.low={x:w.left/S,y:w.top/S,w:w.width/S,h:w.height/S}}put('mult','x'+mult()+' points');put('time',Math.ceil(G.left)+'s');$('mid').classList.toggle('late',G.left<=8&&G.mode==='play');$('fill').style.transform=`scaleX(${G.fizz/100})`;$('got').style.transform=`scaleX(${Math.min(1,G.got/L().goal)})`;put('gtext',G.daily?`${G.daily.t}: ${Math.min(G.got,L().goal)} of ${L().goal}`:`Level ${G.lv+1}: ${Math.min(G.got,L().goal)} of ${L().goal} ${UNIT[task()]}`);
+function hud(){iceButton();const lk=lookOf(G.place);if(last.look!==lk){last.look=lk;document.body.dataset.look=lk}G.disp=G.disp>G.score||G.score-(G.disp||0)<1?G.score:(G.disp||0)+(G.score-(G.disp||0))*.22;put('score',Math.round(G.disp));if(G.gain){G.gain=0;if(!calm&&$('score').animate)$('score').animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}if(G.bump){G.bump=0;if(!calm&&$('goal').animate)$('goal').animate([{transform:'scale(1)'},{transform:'scale(1.03,1.35)'},{transform:'scale(1)'}],190)}const gh=innerHeight+'/'+innerWidth+(G.hands>0)+$('low').hidden; /* measure again once the bars are on screen */ if(last.gh!==gh){last.gh=gh;$('low').classList.toggle('mid',G.hands>0);const q=$('goal').getBoundingClientRect();if(q.height)G.gt=q.bottom/S;const w=$('low').getBoundingClientRect();if(w.height)G.low={x:w.left/S,y:w.top/S,w:w.width/S,h:w.height/S}}put('mult','x'+mult()+' points');put('time',Math.ceil(G.left)+'s');$('mid').classList.toggle('late',G.left<=8&&G.mode==='play');$('fill').style.transform=`scaleX(${G.fizz/100})`;$('got').style.transform=`scaleX(${Math.min(1,G.got/L().goal)})`;put('gtext',G.daily?`${G.daily.t}: ${Math.min(G.got,L().goal)} of ${L().goal}`:innerHeight<=480&&innerWidth<800?`${innerWidth<600?'':innerWidth<640?`L${G.lv+1}: `:`Level ${G.lv+1}: `}${Math.min(G.got,L().goal)}/${L().goal}`:`Level ${G.lv+1}: ${Math.min(G.got,L().goal)} of ${L().goal} ${UNIT[task()]}`);
+  {const w=innerHeight<=480?$('score').parentElement.getBoundingClientRect().right+8:0,k=w>60?Math.ceil(w)+'px':'';if(last.gl!==k){last.gl=k;$('goal').style.left=k}}
   if(last.n!==G.bottles){last.n=G.bottles;const n=Math.min(6,G.bottles);$('left').innerHTML='<i></i>'.repeat(n>4?1:n)+`<span class="num">${G.bottles}</span>`;$('left').classList.toggle('few',G.bottles<4);$('left').setAttribute('aria-label',G.bottles+' bottles left')}}
 let prev=0;
 G.tape=tape;G.band=band;G.record=record;G.today=today;G.vel=vel;G.level=level;G.beginDaily=beginDaily;G.days=DAILY;G.save=save;G.tick=(dt)=>step(dt,dt);G.toss=toss;G.burst=burst;G.begin=begin;G.endless=beginEndless;G.roundUp=nextRound;G.ghost=ghost;G.zap=zap;G.useKit=useKit;G.cont=cont;G.LV=LEVELS;G.view=()=>({W,S,CTR,rows:ROWS.map(r=>r.y)});G.feed=feed;
@@ -1458,7 +1466,7 @@ addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener
 paint();level(0);G.aim={x:W/2,y:330};guide();logo();menu();document.fonts&&document.fonts.load('400 74px "Lilita One"').catch(()=>{}).then(()=>document.fonts.ready).then(()=>{guide();shop();logo()});show();requestAnimationFrame(loop);
 }
 </script>
-<script>(()=>{const V='6c1cb3ce43';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
+<script>(()=>{const V='710de1805e';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
 const go=()=>{if(!next||!free())return;const u=new URL(location.href);if(u.searchParams.get('v')===next)return;u.searchParams.set('v',next);location.replace(u)};
 const ask=()=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();next=/^[0-9a-f]{10}$/.test(t)&&t!==V?t:'';go()}).catch(()=>{});
 if(location.protocol!=='file:'){ask();addEventListener('pageshow',e=>e.persisted&&ask());document.addEventListener('visibilitychange',()=>document.hidden||ask());setInterval(ask,300000);setInterval(go,5000)}})()</script>
