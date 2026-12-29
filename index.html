@@ -22,6 +22,7 @@ h1,h2,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #mult{white-space:nowrap}@media(max-width:360px){#low.ice:not(.mid) #fizzrow{padding-inline:7px}#low.ice:not(.mid) #fizzrow b{display:none}}
 #goal span{white-space:nowrap}@media(max-height:480px) and (max-width:640px){#goal span{font-size:10px}}
+#life{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:6px 14px;background:var(--sun);color:var(--ink);font:800 16px/1.2 Nunito,sans-serif;text-align:left;box-shadow:0 4px 0 var(--deep)}#life[hidden]{display:none}#life small{display:block;font:700 13px/1.2 Nunito,sans-serif}#life b{display:flex;align-items:center;gap:6px;font:400 24px/1 "Lilita One",sans-serif}#life .coin{width:20px;height:20px}#life:disabled{opacity:1;background:#e4dcf5;color:#5a4a78;box-shadow:none}@media(max-width:350px){#life{font-size:14px;padding:4px 10px;min-height:46px}#life small{font-size:12px}#life b{font-size:20px}}@media(max-height:480px){#life{min-height:42px;height:auto;font-size:14px;line-height:1.05;padding-block:3px}#life small{font-size:11px;line-height:1.05}#life b{font-size:20px}}@media(max-height:480px) and (max-width:620px){.many .tile .buy{font-size:12px;padding-inline:1px;gap:2px}.many .tile .buy .coin{width:9px;height:9px;margin:0}.many .tile .buy strong{font-size:12px}}@media(max-height:480px) and (max-width:420px){.card.pop{grid-template-columns:minmax(0,1fr)!important;align-content:start}.card.pop>*{grid-column:1!important;grid-row:auto!important}#life .coin{flex:none}}
 </style>
 </head>
 <body>
@@ -173,6 +174,7 @@ body[data-look="2"] :is(#hud>div,#goal),body[data-look="3"] :is(#hud>div,#goal){
   <h2 id="why"></h2><p id="msg"></p>
   <div id="sum"></div></div>
   <div class="do"><div class="kit" id="d1"></div>
+  <button class="alt" id="life" hidden></button>
   <button class="go" id="next"></button>
   <div id="gain"></div>
   <div class="trio"><button class="alt" id="tomenu">Main menu</button><button class="alt" id="again1">Start over</button><button class="alt" data-shop id="toshop">Shop</button></div></div>
@@ -205,8 +207,8 @@ body[data-look="2"] :is(#hud>div,#goal),body[data-look="3"] :is(#hud>div,#goal){
   <dt>More points</dt><dd>The fuller the bar, the more points you get: up to 4 times as many. The flying star always gives 200.</dd>
   <dt>Fizz Burst</dt><dd>A full bar smashes every prize on the shelves. It never hurts the cats.</dd></dl></section>
   <section><h3>The cats</h3><dl>
-  <dt>From level 4</dt><dd>Awake cats can jump at your bottle. If one catches it, you lose a try. Throw when no cat is near, or hit a bell to send them away.</dd>
-  <dt>From level 10</dt><dd>A cat may jump in front of a trophy to protect it.</dd></dl></section>
+  <dt>From level 4</dt><dd>Cats walk and hop on the shelves. If you hit one, you lose a try. Throw when no cat is near, or hit a bell to send them away.</dd>
+  <dt>At levels 24 and 25</dt><dd>A cat may sometimes jump at your bottle, or in front of a trophy.</dd></dl></section>
   <section><h3>New challenges</h3><dl>
   <dt>Glass domes</dt><dd>The first hit breaks the glass. The second hit gets the prize.</dd>
   <dt>Lights out</dt><dd>You can only see near your last throw. Cat eyes glow in the dark.</dd>
@@ -223,14 +225,15 @@ body[data-look="2"] :is(#hud>div,#goal),body[data-look="3"] :is(#hud>div,#goal){
   <dt>Coins</dt><dd>You earn 1 coin for every 20 points.</dd>
   <dt>Helpers</dt><dd>They work for one level. Add them before a level or when you pause. In each level you can use 1 second hand, 1 fish treat, 3 extra bottles and 2 fire throws.</dd>
   <dt>From level 18</dt><dd>3 new helpers open. More time gives 6 seconds. The cat shield saves you when you hit a cat. Freeze puts an ice button on the screen. Tap it at the best moment, and everything stops for 7 seconds. You can use it once.</dd>
-  <dt>From level 21</dt><dd>You can add only 3 helpers for each try, and they cost more. Choose well!</dd>
-  <dt>From level 23</dt><dd>You can add only 2 helpers for each try, and they cost much more. The rainbow helper opens. It hits 6 prizes in one throw.</dd>
+  <dt>From level 15</dt><dd>You can add only 2 helpers for each try, and they cost more at every level.</dd>
+  <dt>From level 21</dt><dd>You can add only 1 helper for each try. Choose well!</dd>
+  <dt>From level 23</dt><dd>The rainbow helper opens. It hits 6 prizes in one throw.</dd>
   <dt>Plus and minus</dt><dd>Tap a helper to add it. Tap − to remove it and get your coins back.</dd>
   <dt>Upgrades</dt><dd>You keep these. Extra time helps you in every level. Hats and soda colours are just for looks.</dd></dl></section>
   <section><h3>Levels and tries</h3><dl>
   <dt>25 levels</dt><dd>Each level brings something new. Level 17 is the first big test. Levels 23, 24 and 25 are for the best players, and level 25 is the hardest.</dd>
   <dt>Endless mode</dt><dd>Beat level 25 to open it. You start with 2 cat shields and no other help. Every round gets harder. How far can you go?</dd>
-  <dt>Tries</dt><dd>You get 3 tries at each level, but only 2 at levels 24 and 25. If you lose them all, you go back to your last checkpoint: level 1, 5, 9, 13, 15, 17, 18 or 22.</dd>
+  <dt>Tries</dt><dd>You get 3 tries at each level, but only 2 from level 17. If you lose them all, you go back to your last checkpoint: level 1, 5, 9, 13, 15, 17, 18 or 22. From level 23, you can buy one more try with coins. Each one costs double.</dd>
   <dt>Daily challenge</dt><dd>There is a new one every day. You can try it as often as you like that day.</dd>
   <dt>Your progress</dt><dd>It is saved on this device, in this browser. If you don't play for 3 hours, you start again from level 1. You keep your coins, upgrades and awards.</dd></dl></section>
   </div><p id="by">Developed by <b>Bishal Kar</b></p></div><i id="bar2" aria-hidden="true" hidden><i></i></i></div>
@@ -261,7 +264,7 @@ if((save.reset|0)<RESET)save={...FIRST,seen:{},king:{round:0,score:0},mute:!!sav
   for(const k in FIRST)if(q[k]===null||typeof q[k]!==typeof FIRST[k]||Array.isArray(q[k])!==Array.isArray(FIRST[k]))q[k]=Array.isArray(FIRST[k])?[]:o(FIRST[k])?{...FIRST[k]}:FIRST[k];
   q.coins=n(q.coins,0,1e7,0);q.far=n(q.far,1,26,1);q.top=n(q.top,0,1e9,0);q.clock=n(q.clock,0,4,0);q.hand=n(q.hand,0,3,0);q.hat=n(q.hat,0,3,0);q.soda=n(q.soda,0,4,0);q.king.round=n(q.king.round,0,9999,0);q.king.score=n(q.king.score,0,1e9,0);
   for(const k in q.st)q.st[k]=n(q.st[k],0,1e9,0);if(q.kit!==undefined){if(!o(q.kit))delete q.kit;else for(const k in q.kit)q.kit[k]=n(q.kit[k],0,3,0)}
-  if(q.run!==undefined){const u=q.run;if(!o(u)||!(u.lv>=0&&u.lv<25)||!(u.tries>0))delete q.run;else{u.lv=n(u.lv,0,24,0);u.tries=n(u.tries,1,3,3);for(const k of['score','mark','cups'])u[k]=n(u[k],0,1e9,0);u.cups=Math.min(3,u.cups);u.hands=n(u.hands,0,4,0)}}
+  if(q.run!==undefined){const u=q.run;if(!o(u)||!(u.lv>=0&&u.lv<25)||!(u.tries>0))delete q.run;else{u.lv=n(u.lv,0,24,0);u.tries=n(u.tries,1,3,3);for(const k of['score','mark','cups'])u[k]=n(u[k],0,1e9,0);u.cups=Math.min(3,u.cups);if(u.more!==undefined)u.more=n(u.more,0,9,0);u.hands=n(u.hands,0,4,0)}}
   if(typeof q.last!=='number'||q.last>Date.now()+6e4)delete q.last}
 let here=0;const keep=()=>{if(here)save.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 keep();
@@ -269,20 +272,21 @@ const SODA=[['#ff5a72','#c9183a'],['#ff9d2e','#dd6500'],['#b06bff','#6d2bc9'],['
 const FLAVOUR=['cherry','orange','grape','blueberry','lime'], HATS=['no hat','a bow','a party hat','a crown'];
 /* helpers work in one level only. max: how many you can use in a level. They can be removed for a full refund until the level starts */
 const HELPERS=[
-  {k:'hand2',max:1,cost:25,max2:1,cost2:45,cost3:60,name:'Second hand',one:'second hand',tip:'4 hits',what:'Throws with you and leaves after 4 hits. Never hits a cat.'},
-  {k:'fish',max:1,cost:40,max2:1,cost2:75,cost3:95,name:'Fish treat',one:'fish treat',tip:'Cats eat 15s',what:'All the cats eat fish for 15 seconds.'},
-  {k:'glass',max:3,cost:15,max2:2,cost2:30,cost3:80,name:'Extra bottle',one:'extra bottle',tip:'1 throw',what:'One more throw. You can add up to 3.'},
-  {k:'fire',max:2,cost:20,max2:1,cost2:45,cost3:65,name:'Fire throw',one:'fire throw',tip:'Cannot miss',what:'Hits a prize at once and cannot miss. You can add up to 2.'},
+  {k:'hand2',max:1,cost:25,dear:60,name:'Second hand',one:'second hand',tip:'4 hits',what:'Throws with you and leaves after 4 hits. Never hits a cat.'},
+  {k:'fish',max:1,cost:40,dear:90,name:'Fish treat',one:'fish treat',tip:'Cats eat 15s',what:'All the cats eat fish for 15 seconds.'},
+  {k:'glass',max:3,cost:15,dear:70,name:'Extra bottle',one:'extra bottle',tip:'1 throw',what:'One more throw. You can add up to 3.'},
+  {k:'fire',max:2,cost:20,dear:65,name:'Fire throw',one:'fire throw',tip:'Cannot miss',what:'Hits a prize at once and cannot miss. You can add up to 2.'},
   /* these four open when you reach level 18 */
-  {k:'time',from:18,max:2,cost:30,max2:1,cost2:55,cost3:140,name:'More time',one:'more time',tip:'+6 seconds',what:'6 more seconds. You can add up to 2.'},
-  {k:'shield',from:18,max:2,cost:35,max2:1,cost2:65,cost3:90,name:'Cat shield',one:'cat shield',tip:'Saves 1 try',what:'If you hit a cat, the shield breaks and you play on. You can add up to 2.'},
-  {k:'ice',from:18,max:1,cost:45,max2:1,cost2:80,cost3:110,name:'Freeze',one:'freeze',tip:'Stops all 7s',what:'Tap the ice button when you want. The shelves, the cats and the clock stop for 7 seconds, one time.'},
-  {k:'rain',from:18,at:23,max:1,cost:150,max2:1,cost2:150,cost3:300,name:'Rainbow',one:'rainbow throw',tip:'Hits 6 things',what:'Your next throw hits the 6 nearest prizes at once.'}];
+  {k:'time',from:18,max:2,cost:30,dear:110,name:'More time',one:'more time',tip:'+6 seconds',what:'6 more seconds. You can add up to 2.'},
+  {k:'shield',from:18,max:2,cost:35,dear:100,name:'Cat shield',one:'cat shield',tip:'Saves 1 try',what:'If you hit a cat, the shield breaks and you play on. You can add up to 2.'},
+  {k:'ice',from:18,max:1,cost:45,dear:110,name:'Freeze',one:'freeze',tip:'Stops all 7s',what:'Tap the ice button when you want. The shelves, the cats and the clock stop for 7 seconds, one time.'},
+  {k:'rain',from:18,at:23,max:1,cost:150,dear:160,name:'Rainbow',one:'rainbow throw',tip:'Hits 6 things',what:'Your next throw hits the 6 nearest prizes at once.'}];
 const SHORT={hand2:'4 hits',fish:'Cats 15s',glass:'1 throw',fire:'No miss',time:'+6s',shield:'1 save',ice:'For 7s',rain:'6 hits'};   // small tiles: one short line
 const none=()=>Object.fromEntries(HELPERS.map(h=>[h.k,0])), open=()=>HELPERS.filter(h=>!h.from||TEST||save.far>=h.from||save.kit[h.k]);
 const MORE=6, FREEZE=7;   // seconds
-/* from level 21 a try can have only 3 helpers and they cost more; from level 23 only 2, and they cost much more */
-const forLv=()=>(midLevel()?G.lv:save.run.lv)+1, late=()=>forLv()>20, final=()=>forLv()>22, few=()=>final()?2:3, costOf=h=>final()?h.cost3:late()?h.cost2:h.cost, most1=h=>final()?1:late()?h.max2:h.max, locked=h=>h.at&&forLv()<h.at&&!save.kit[h.k],
+/* before level 15: as many as you like. Levels 15 to 20: 2 for each try. From level 21: only 1. The price goes up at every level from 15 */
+const PRICE=[1.3,1.7,2.5,2.7,3,3.5,5,6,7.5,9,11];
+const forLv=()=>(midLevel()?G.lv:save.run.lv)+1, late=()=>forLv()>14, final=()=>forLv()>20, few=()=>final()?1:2, costOf=h=>late()?Math.round(h.dear*PRICE[forLv()-15]/5)*5:h.cost, most1=h=>late()?1:h.max, locked=h=>h.at&&forLv()<h.at&&!save.kit[h.k],
   picked=()=>HELPERS.reduce((a,h)=>a+save.kit[h.k]+(midLevel()?G.used[h.k]:0),0), noMore=()=>late()&&picked()>=few(), using=()=>HELPERS.reduce((a,h)=>a+save.kit[h.k]*costOf(h),0);
 const UPS=[                                         // yours for good. what: plain benefit, now: what you have, next: what you get, done: said after buying
   {k:'clock',tip:'+2s, every level',name:'Extra time',max:4,cost:l=>50+l*50,what:'More time in every level.',now:l=>`+${l*2}s`,next:l=>`+${l*2+2}s`,done:l=>`Done! You get ${l*2} extra seconds in every level.`},
@@ -296,41 +300,42 @@ const LEVELS=[
   {speed:30,gap:[105,145],time:60,cats:1,climb:1,goal:180,bottles:14,n:'Tap and throw',news:'Hit the prizes on the shelves.',ic:'plate',f:[]},
   {speed:42,gap:[112,154],time:54,cats:1,climb:1,goal:300,bottles:14,n:'The flying jackpot',news:'Hit it for 200 points. Your next throw sends 3 bottles.',ic:'jackpot',f:['jack']},
   {speed:50,gap:[116,160],time:50,cats:1,climb:1,k:'vase',goal:5,t:'Hit 5 purple pots',bottles:14,n:'Purple pots',news:'Only purple pots count here. Hit 5 of them.',ic:'vase',f:['jack']},
-  {speed:58,gap:[120,166],time:48,cats:1,climb:1,goal:380,bottles:14,n:'The cats wake up',news:'Now they chase your bottles. Hit a bell to send them off to eat.',ic:'cat',f:['jack','chase']},
+  {speed:58,gap:[120,166],time:48,cats:1,climb:1,goal:380,bottles:14,n:'The cats wake up',news:'They walk and hop on the shelves. Hit a bell to send them off to eat.',ic:'cat',f:['jack','chase']},
   {speed:64,gap:[124,170],time:46,cats:2,climb:1,goal:400,bottles:14,n:'Cracked things',news:'They give few points and make your next throw slow.',ic:'badvase',f:['jack','chase','crack']},
   {speed:68,gap:[126,174],time:46,cats:2,climb:1,k:'trophy',goal:4,t:'Hit 4 trophies',bottles:15,n:'Trophy hunt',news:'Hit 4 trophies, and a second hand comes to help you.',ic:'trophy',f:['jack','chase']},
   {speed:74,gap:[130,180],time:44,cats:2,climb:1,k:'dome',goal:7,t:'Break 7 glass domes',bottles:15,n:'Glass domes',news:'Break 7 domes. The prize inside gives extra points.',ic:'dome',f:['jack','chase','dome']},
   {speed:80,gap:[134,184],time:42,cats:2,climb:1,goal:460,bottles:14,n:'Lights out',news:'You can only see near your last throw. Cat eyes glow.',ic:'dark',f:['jack','chase','crack','dark']},
   {speed:84,gap:[136,188],time:40,cats:2,climb:2,goal:470,bottles:14,n:'Windy roof',news:'Wind pushes your bottle. Watch the sign in the corner.',ic:'wind',f:['jack','chase','wind']},
-  {speed:92,gap:[138,190],time:38,cats:2,climb:2,goal:660,bottles:14,n:'Trophy guards',news:'A cat may jump in front of a trophy to protect it.',ic:'trophy',f:['jack','chase','crack','guard']},
-  {speed:96,gap:[140,192],time:37,cats:2,climb:2,goal:720,bottles:14,n:'Shelves that turn',news:'The arrows flash just before a shelf turns.',ic:'turn',f:['jack','chase','crack','switch']},
-  {speed:98,gap:[142,194],time:38,cats:2,climb:2,goal:660,bottles:14,n:'Stop and go',news:'The shelves stop, then move fast again.',ic:'jerk',f:['jack','chase','jerk']},
-  {speed:98,gap:[142,194],time:38,cats:2,climb:2,goal:660,bottles:15,n:'Tiny treasures',news:'Many prizes are small, but they give double points.',ic:'tiny',f:['jack','chase','tiny']},
-  {speed:100,gap:[142,194],time:40,cats:2,climb:1,goal:620,bottles:16,n:'The great heist',news:'Glass domes and trophy guards, together.',ic:'dome',f:['jack','chase','guard','dome']},
-  {speed:102,gap:[142,194],time:38,cats:2,climb:2,goal:900,bottles:15,n:'The rainbow can',news:'Look at the top shelf. Hit the rainbow can and it hits 6 more things!',ic:'rcan',f:['jack','chase','guard','rcan']},
-  {speed:102,gap:[144,196],time:38,cats:2,climb:2,goal:1050,bottles:15,n:'The royal bell',news:'Hit the blue bell with a crown. The cats eat for 12 seconds!',ic:'rbell',f:['jack','chase','switch','rcan','rbell']},
-  {speed:114,gap:[144,198],time:34,cats:4,climb:2,goal:2600,bottles:14,n:'The big snowfall',news:'Open the treasure chest with 3 hits. You win a <b>giant snowball</b> that hits 6 big prizes!',ic:'snow',snow:1,ch:[12,16],f:['guard','jack','chase','crack','wave','wind','chest','rcan','rbell']},
-  {speed:112,gap:[146,200],time:36,cats:2,climb:2,goal:1100,bottles:14,n:'Bubble party',news:'Bubbles give double points. <b>3 new helpers are open!</b>',ic:'bubble',f:['jack','chase','guard','jerk','bubble','rcan','rbell']},
-  {speed:114,gap:[146,200],time:36,cats:2,climb:2,goal:1150,bottles:14,n:'Now you see it',news:'Prizes fade away, then come back. Remember them!',ic:'ghost',f:['jack','chase','crack','guard','ghost','rcan','rbell']},
-  {speed:116,gap:[148,202],time:36,cats:2,climb:2,goal:1000,bottles:14,n:'Treasure hunt',news:'The treasure chest is back. Open it for 300 points and 15 coins.',ic:'chest',ch:[11,15],f:['jack','chase','crack','guard','dome','switch','chest','rcan','rbell']},
-  {speed:118,gap:[148,204],time:35,cats:2,climb:2,goal:1300,bottles:14,n:'Hot and dangerous',news:'Bombs take 5 seconds from you! <b>Only 3 helpers from here.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','guard','jerk','bomb','chest','rcan','rbell']},
-  {speed:112,gap:[148,204],time:37,cats:2,climb:2,goal:1400,bottles:14,n:'Slippery ice',news:'The shelves slide both ways. After this, the hardest climb begins!',ic:'slide',ch:[9,13],f:['jack','chase','guard','dome','slide','chest','rcan','rbell']},
-  {speed:126,gap:[150,206],time:31,cats:4,climb:2,goal:3200,bottles:14,n:'City of tricks',news:'<b>Only 2 helpers now.</b> The treasure gives you a giant snowball again!',ic:'mix',snow:1,mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','guard','mix','bomb','chest','rcan','rbell']},
-  {speed:128,gap:[150,206],time:28,cats:4,climb:2,goal:3800,bottles:14,n:'The treasure hall',news:'<b>Only 2 tries now.</b> Shielded treasure needs 4 hits.',ic:'chest',snow:1,ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
-  {speed:130,gap:[152,208],time:30,cats:4,climb:2,goal:4000,bottles:14,n:'The cat king',snow:1,news:'The last and hardest level. Only 2 tries to beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
+  {speed:92,gap:[138,190],time:38,cats:2,climb:2,goal:750,bottles:14,n:'Up and down',news:'The prizes go up and down. Wait for the right moment!',ic:'wave',f:['jack','chase','crack','wave']},
+  {speed:96,gap:[140,192],time:37,cats:2,climb:2,goal:800,bottles:14,n:'Shelves that turn',news:'The arrows flash just before a shelf turns.',ic:'turn',f:['jack','chase','crack','switch']},
+  {speed:98,gap:[142,194],time:38,cats:2,climb:2,goal:760,bottles:14,n:'Stop and go',news:'The shelves stop, then move fast again.',ic:'jerk',f:['jack','chase','jerk']},
+  {speed:98,gap:[142,194],time:38,cats:2,climb:2,goal:800,bottles:15,n:'Tiny treasures',news:'Many prizes are small, but they give double points.',ic:'tiny',f:['jack','chase','tiny']},
+  {speed:100,gap:[142,194],time:40,cats:2,climb:1,goal:850,bottles:16,n:'The great heist',news:'Glass domes go up and down with the sea.',ic:'dome',f:['jack','chase','dome','wave']},
+  {speed:106,gap:[142,194],time:36,cats:3,climb:2,goal:1500,bottles:14,n:'The rainbow can',news:'Hit the rainbow can and it hits 6 more things! <b>Only 2 helpers from here.</b>',ic:'rcan',f:['jack','chase','rcan']},
+  {speed:109,gap:[144,196],time:35,cats:3,climb:2,goal:2400,bottles:14,n:'The royal bell',news:'Hit the blue bell with a crown. The cats eat for 12 seconds!',ic:'rbell',f:['jack','chase','switch','rcan','rbell']},
+  {speed:124,gap:[144,198],time:31,cats:4,climb:2,goal:6000,bottles:12,n:'The big snowfall',news:'<b>The big test! Only 2 tries.</b> Open the treasure with 3 hits to win a giant snowball!',ic:'snow',snow:1,ch:[12,16],f:['jack','chase','crack','wave','wind','chest','rcan','rbell']},
+  {speed:116,gap:[146,200],time:33,cats:3,climb:2,goal:4900,bottles:11,n:'Bubble party',news:'Bubbles give double points. <b>3 new helpers are open!</b>',ic:'bubble',f:['jack','chase','jerk','bubble','rcan','rbell']},
+  {speed:118,gap:[146,200],time:33,cats:3,climb:2,goal:4800,bottles:12,n:'Now you see it',news:'Prizes fade away, then come back. Remember them!',ic:'ghost',f:['jack','chase','crack','ghost','rcan','rbell']},
+  {speed:122,gap:[148,202],time:32,cats:3,climb:2,goal:3900,bottles:13,n:'Treasure hunt',news:'The treasure chest is back. Open it for 300 points and 15 coins.',ic:'chest',ch:[11,15],f:['jack','chase','crack','dome','switch','chest','rcan','rbell']},
+  {speed:124,gap:[148,204],time:32,cats:3,climb:2,goal:4600,bottles:13,n:'Hot and dangerous',news:'Bombs take 5 seconds from you! <b>Only 1 helper from here.</b>',ic:'bomb',ch:[10,14],f:['jack','chase','jerk','bomb','chest','rcan','rbell']},
+  {speed:122,gap:[148,204],time:33,cats:3,climb:2,goal:4100,bottles:14,n:'Slippery ice',news:'The shelves slide both ways. After this, the hardest climb begins!',ic:'slide',ch:[9,13],f:['jack','chase','dome','slide','chest','rcan','rbell']},
+  {speed:128,gap:[150,206],time:30,cats:4,climb:2,goal:5800,bottles:12,n:'City of tricks',news:'New tricks every few seconds! The treasure gives you a giant snowball again.',ic:'mix',snow:1,mix:['ghost','switch','dark','wave'],ch:[8,12],f:['jack','chase','crack','mix','bomb','chest','rcan','rbell']},
+  {speed:130,gap:[150,206],time:28,cats:4,climb:2,goal:7700,bottles:10,n:'The treasure hall',news:'<b>Careful! Cats can jump at your bottles now.</b> Shielded treasure needs 4 hits.',ic:'chest',snow:1,ch:[8,11],armor:1,f:['chest','jack','chase','crack','guard','wave','bubble','wind','bomb','rcan','rbell']},
+  {speed:132,gap:[152,208],time:30,cats:4,climb:2,goal:8000,bottles:13,n:'The cat king',snow:1,news:'The last and hardest level. Beat the cat king in his golden palace!',ic:'king',mix:['slide','ghost','bubble','dark','jerk'],ch:[8,11],armor:1,f:['jack','chase','crack','guard','dome','tiny','mix','bomb','chest','rcan','rbell']}];
 /* wide screens show more prizes at once, so the goal is a little higher there */
-const WIDE=[0,0,0,0,0,0,0,0,0,780,850,800,1150,1200,1650,1900,4300,1800,2000,1900,2000,2200,4600,4800,5000];
-const TRY=n=>n>22?2:3;   // tries at a level: 2 for the last two
+const WIDE=[0,0,0,0,0,0,0,0,0,1200,1250,1000,1400,1400,3000,3800,7600,5400,5700,4400,4800,3600,7300,8700,8800];
+const TRY=n=>n>15?2:3;   // tries at a level: 3, and only 2 from level 17
+const LIFE=n=>n<22?0:[1000,1500,2000][n-22]*2**(save.run.more|0);   // from level 23 you can buy one more try, and each one costs double
 const END=LEVELS.length-1, CPS=[0,4,8,12,14,16,17,21], CP=n=>Math.max(...CPS.filter(c=>c<=n));   // checkpoints: levels 1, 5, 9, 13, 15, 17, 18 and 22
 const task=()=>G.daily?G.daily.k:L().k||'points', UNIT={points:'points',vase:'purple pots',trophy:'trophies',dome:'domes',tiny:'tiny things'};
 const HELP=4, FISH=15;   // the second hand stays until it has hit 4 things; seconds without cats for a fish treat
 const shaky=()=>G.lv>17?1:0;   // fizz shakes your hand only from level 19
 /* flying jackpot: speed, then the shortest and longest wait between two of them, in seconds */
 const jack=()=>G.daily&&G.daily.k==='jackpot'?[230,1.6,2.6]:[Math.min(355,140+G.lv*20),G.lv?3:5,G.lv?4.6:8];
-/* on guard levels a cat only sometimes gets to a big prize first (0.2 = one throw in five); CHASE is how often a nearby cat runs after a bottle */
-const BLOCK=[0,0,0,0,0,0,0,0,0,.13,.13,.13,.1,.12,.13,.14,.16,.2,.18,.22,.23,.24,.25,.26,.3], CHASE=[0,0,0,.1,.13,.13,.15,.15,.18,.2,.22,.22,.18,.18,.19,.2,.28,.22,.24,.26,.28,.29,.3,.31,.34];
+/* cats go for your bottle only at levels 24 and 25 and in endless mode, and not often: 0.08 is one throw in twelve. Before that they only walk and hop about on their own. CHASE is how often a nearby cat runs after a bottle */
+const BLOCK=[], CHASE=[];BLOCK[23]=.08;BLOCK[24]=.12;CHASE[23]=.08;CHASE[24]=.1;const leap=t=>t[G.daily&&G.daily.endless?24:G.lv]||0;
 const has=f=>L().f.includes(f)||G.trick===f;
-const steal=()=>has('guard'), hard=()=>has('chase');   // guard: a cat can block a trophy. chase: cats run after bottles and leap about
+const steal=()=>has('guard')&&(G.lv>22||!!G.daily), hard=()=>has('chase');   // guard: a cat can block a trophy. chase: cats run after bottles and leap about
 /* one challenge a day, the same for everyone. k is what gets counted */
 const DAILY=[{t:'Hit 4 trophies',k:'trophy',goal:4,f:['jack','chase']},{t:'Catch 3 jackpots',k:'jackpot',goal:3,f:['jack','chase']},{t:'Hit 8 in a row',k:'row',goal:8,f:['jack','chase']},{t:'Score 450 in the dark',k:'points',goal:450,f:['jack','chase','dark']},{t:'Break 5 glass domes',k:'dome',goal:5,f:['jack','chase','dome']},
   {t:'Score 450 in the wind',k:'points',goal:450,f:['jack','chase','wind']},{t:'Hit 6 tiny things',k:'tiny',goal:6,f:['jack','chase','tiny']},{t:'Score 450 on stop-and-go shelves',k:'points',goal:450,f:['jack','chase','jerk']},{t:'Hit 5 purple pots',k:'vase',goal:5,f:['jack','chase','crack']},{t:'Score 450 on turning shelves',k:'points',goal:450,f:['jack','chase','switch']}];
@@ -950,14 +955,15 @@ function level(n){
 }
 const newRun=(lv,score=0,hands=0,cups=0)=>({lv,tries:TRY(lv),score,mark:score,hands,cups});save.kit={...none(),...save.kit};if(save.glass){for(let i=0;i<save.glass;i++)save.coins+=40+i*40;save.glass=0}   // extra bottles used to be for good: coins back
 if(!save.run)save.run=newRun(CP(Math.min(LEVELS.length,save.far)-1));   // players from before keep their place
-if(!save.v27){save.v27=1;if(save.v26&&save.run.lv>21)for(const h of HELPERS){save.coins+=h.cost2*save.kit[h.k];save.kit[h.k]=0}}   // helpers bought at the old price: coins back
+if(!save.v35){save.v35=1;const l=save.run.lv;if(l>13)for(const h of HELPERS){save.coins+=(l>21?{hand2:60,fish:95,glass:80,fire:65,time:140,shield:90,ice:110,rain:300}[h.k]:l>19?{hand2:45,fish:75,glass:30,fire:45,time:55,shield:65,ice:80,rain:150}[h.k]:h.cost)*(save.kit[h.k]|0);save.kit[h.k]=0}save.run.tries=Math.min(save.run.tries,TRY(l))}
+if(!save.v27){save.v27=1;if(save.v26&&save.run.lv>21)for(const h of HELPERS){save.coins+=h.cost*save.kit[h.k];save.kit[h.k]=0}}   // helpers bought at the old price: coins back
 if(!save.v26){save.v26=1;if(save.st.wins&&save.far>24&&save.run.lv<21)save.st.king=1;save.run.tries=Math.min(save.run.tries,TRY(save.run.lv));   // already beat level 25: endless mode is open
   if(save.kit.rain||save.run.lv>19)for(const[k,c]of Object.entries({hand2:25,fish:40,glass:15,fire:20,time:30,shield:35,ice:45,rain:50})){save.coins+=c*(save.kit[k]|0);save.kit[k]=0}}   // helpers bought at the old price: coins back
 if(!save.v25){save.v25=1;if(save.st.wins){save.run=newRun(17,save.top);save.far=Math.max(save.far,18)}}   // finished the old 17 levels: go on with level 18
 if(!save.v17){save.v17=1;if(save.st.wins){save.run=newRun(15,save.top);save.far=Math.max(save.far,16)}}
 const goalText=l=>(l.t||`${l.goal} points`)+` in ${l.time+save.clock*2} seconds`;
 function begin(n){G.daily=null;if(save.run.lv!==n)save.run=newRun(n);const q=save.run,k=save.kit,last=q.tries===1,l=LEVELS[n],w=[[goalText(l),'#fff']];G.score=q.score;G.cups=q.cups|0;G.hands=q.two||k.hand2?HELP:Math.min(HELP,q.hands|0);q.two=0;q.hands=G.hands;G.hin=0;level(n);
-  if(q.tries<TRY(n))w.push([last?n>22?'Last try!':'Last try: 3 extra bottles!':'Try 2 of 3','#ffd23f']);if(last&&n<23)G.bottles+=3;G.used={...k};G.fire=k.fire;if(k.fire)w.push([`${plural(k.fire,'fire throw')} ready`,'#8ff0b5']);if(G.cups===3)w.push(['1 more trophy for a second hand!','#ffd23f']);if(k.glass){G.bottles+=k.glass;w.push([`${plural(k.glass,'extra bottle')}`,'#8ff0b5'])}if(G.hands>0)w.push([`Second hand: ${plural(G.hands,'hit')} left`,'#8ff0b5']);if(k.fish){feed(FISH);w.push([`The cats are eating fish for ${FISH} seconds`,'#8ff0b5'])}
+  if(q.tries<TRY(n))w.push([last?n>15?'Last try!':'Last try: 3 extra bottles!':'Try 2 of 3','#ffd23f']);if(last&&n<16)G.bottles+=3;G.used={...k};G.fire=k.fire;if(k.fire)w.push([`${plural(k.fire,'fire throw')} ready`,'#8ff0b5']);if(G.cups===3)w.push(['1 more trophy for a second hand!','#ffd23f']);if(k.glass){G.bottles+=k.glass;w.push([`${plural(k.glass,'extra bottle')}`,'#8ff0b5'])}if(G.hands>0)w.push([`Second hand: ${plural(G.hands,'hit')} left`,'#8ff0b5']);if(k.fish){feed(FISH);w.push([`The cats are eating fish for ${FISH} seconds`,'#8ff0b5'])}
   if(k.time){G.left+=MORE*k.time;w.push([`+${MORE*k.time} seconds`,'#8ff0b5'])}if(k.shield){G.shield=k.shield;w.push([`${plural(k.shield,'cat shield')} ready`,'#8ff0b5'])}if(k.ice){G.frz=1;w.push(['Tap the ice button to freeze','#8fe0ff'])}if(k.rain){G.rain=k.rain;w.push(['Rainbow throw ready','#8ff0b5'])}
   Object.assign(k,none());G.mode='play';keep();show();const y=ROWS[0].y+64;say(W/2,y,'Level '+(n+1),'#fff',54);say(W/2,y+44,l.n,'#ffd23f',30);w.forEach(([t,f],i)=>say(W/2,y+80+i*34,t,f,22));if(n<1&&save.learn)say(108,CTR-110,'Your cat!','#fff',26)}
 function beginDaily(){const d=daily();G.tro=G.pots=G.fire=G.triple=0;G.score=0;G.hands=G.hin=0;G.shop='';G.daily=d;G.dl={speed:74,gap:[125,172],time:45,cats:1,climb:1,goal:d.goal,bottles:16,f:d.f,n:d.t,news:d.t};level(4);G.mode='play';show();say(W/2,310,"Today's challenge",'#ffd23f',42);say(W/2,356,d.t,'#fff',30)}
@@ -1065,7 +1071,7 @@ const flight=(a,b)=>.3+Math.hypot(a.x-b.x,a.y-b.y)/2600;
 const arc=(a,b,k)=>{const cx=a.x+(b.x-a.x)*.35,cy=Math.min(a.y,b.y)-70,q=1-k;return[q*q*a.x+2*q*k*cx+k*k*b.x,q*q*a.y+2*q*k*cy+k*k*b.y]};
 function toss(){
   if(G.mode!=='play'||G.cool>0||(G.bottles<1&&!G.triple&&!G.fire&&!G.rain&&!G.snow)||G.left<=0)return;
-  const a=from(),b=point(),snow=G.snow>0,fire=!snow&&G.fire,rain=!snow&&!fire&&!G.triple&&G.rain>0,slow=snow?'snow':fire?'fire':rain?'rain':G.sticky,d=snow?.3:fire?.09:rain?.2:flight(a,b)*(slow?2.7:1),guard=Math.random()>=BLOCK[G.lv],blow=fire||snow?0:G.wind*(W<700?62:80),shot=(x,y,o)=>G.shots.push({guard,x0:a.x,y0:a.y,x1:x,y1:y,t:0,d,slow,...o});
+  const a=from(),b=point(),snow=G.snow>0,fire=!snow&&G.fire,rain=!snow&&!fire&&!G.triple&&G.rain>0,slow=snow?'snow':fire?'fire':rain?'rain':G.sticky,d=snow?.3:fire?.09:rain?.2:flight(a,b)*(slow?2.7:1),guard=Math.random()>=leap(BLOCK),blow=fire||snow?0:G.wind*(W<700?62:80),shot=(x,y,o)=>G.shots.push({guard,x0:a.x,y0:a.y,x1:x,y1:y,t:0,d,slow,...o});
   if(snow){G.snow--;shot(b.x,b.y,{safe:1,snow:1})}
   else if(fire){                                         // locks on to the best thing near the aim: free, fast as a bullet, never touches a cat
     const w=G.aim,o=G.things.filter(prize).sort((p,q)=>Math.hypot(p.x-w.x,p.y-w.y)-Math.hypot(q.x-w.x,q.y-w.y))[0];
@@ -1079,7 +1085,7 @@ function toss(){
   if(hard()&&!fire&&!rain&&!snow&&!(G.ice>0)&&!(steal()&&guard&&big)){                                // cats love bottles: the nearest one that is awake may pounce at the spot you aimed for
     const cup=steal()&&G.things.some(o=>o.k==='trophy'&&Math.hypot(o.x-b.x,o.y-b.y)<80);   // from level 5 cats love trophies most of all
     const reach=(95+Math.min(G.lv-1,3)*6)*(W>700?1.45:1)*(cup?1.4:1),k=G.things.filter(o=>o.k==='cat'&&o.pose!=='sleep'&&!o.wake&&!o.pz&&!(o.h>=0)).map(o=>[Math.hypot(o.x-b.x,o.y-b.y),o]).sort((p,q)=>p[0]-q[0])[0];
-    if(k&&k[0]<reach+(W>700?90:60)&&Math.random()<(cup?.97:CHASE[G.lv])){const o=k[1],m=Math.min(1,reach/k[0]),gy=o.gy??ROWS[o.row].y;o.pz={x0:o.x,y0:gy,x1:o.x+(b.x-o.x)*m,y1:gy+(b.y+30-gy)*m,t:0,d:d*.95};o.dir=b.x<o.x?-1:1}}
+    if(k&&k[0]<reach+(W>700?90:60)&&Math.random()<(cup&&!guard?.97:leap(CHASE))){const o=k[1],m=Math.min(1,reach/k[0]),gy=o.gy??ROWS[o.row].y;o.pz={x0:o.x,y0:gy,x1:o.x+(b.x-o.x)*m,y1:gy+(b.y+30-gy)*m,t:0,d:d*.95};o.dir=b.x<o.x?-1:1}}
   if(snow);
   else if(G.triple){                                     // jackpot throw: free, and the two bonus bottles chase the nearest things. They never touch a cat
     G.triple--;const near=G.things.filter(prize).map(o=>[Math.hypot(o.x-b.x,o.y-b.y),o]).filter(q=>q[0]>55).sort((p,q)=>p[0]-q[0]);
@@ -1129,7 +1135,7 @@ function results(){
   else if(d){if(ok&&save.day!==today()){const back=save.day===today()-1;save.st.streak=back?(save.st.streak||0)+1:1;save.day=today();tally('days');add=25+5*Math.min(5,save.st.streak);note=`Streak: ${plural(save.st.streak,'day')}. A new challenge comes tomorrow.`}else note=ok?'Already done today. A new one comes tomorrow.':'You can try again as often as you like today.'}
   else{add=Math.max(0,Math.floor((G.score-G.base)/20));best=G.score>save.top;save.far=Math.max(save.far,n+(on?1:0));save.top=Math.max(save.top,G.score);
     if(won){tally('wins');tally('king');save.hat=Math.max(save.hat,3);save.run=newRun(0)}else if(ok)save.run={...newRun(n,G.score,G.hands,G.cups),mark:CP(n)===n?G.score:q.mark};
-    else{left=--q.tries;q.score=G.base;q.hands=G.hands;q.cups=G.cups;G.tro=G.pots=G.fire=G.triple=0;if(!left)save.run=newRun(CP(G.lv),q.mark,G.hands,G.cups)}}
+    else{left=--q.tries;q.score=G.base;q.hands=G.hands;q.cups=G.cups;G.tro=G.pots=G.fire=G.triple=0;G.old=null;if(!left){if(LIFE(G.lv))G.old={...q,cost:LIFE(G.lv)};save.run=newRun(CP(G.lv),q.mark,G.hands,G.cups)}}}
   save.coins+=add;const got=grant();keep();
   $('why').textContent=ok?(d?'Challenge done!':won?'You did it!':`Level ${n} done!`):w==='cat'?(G.own?'You hit your cat!':'You hit a cat!'):w==='time'?"Time's up!":'No bottles left!';
   const fresh=on&&placeOf(n)!==placeOf(n-1)?PLACES[placeOf(n)].n:'';drawPic(on?LEVELS[n].ic:won?'king':ok?'trophy':w==='cat'?'wet':'faulty',on?placeOf(n):-1);
@@ -1139,8 +1145,11 @@ function results(){
   G.added=add;kit('d1');if(won){$('d1').hidden=true;$('end').classList.remove('many')}
   $('gain').innerHTML=got.length?got.map(a=>`<div class="won"><b>New award: ${a[0]}</b> +${a[4]} coins</div>`).join(''):d&&!ok?'':'';
   $('next').textContent=on?`Play level ${n+1}`:e?'Play again':d?(ok?'Back to the menu':'Try again'):won?'Play endless mode':left?'Try again':`Go to level ${save.run.lv+1}`;
-  G.won=won;$('tomenu').hidden=d&&ok;$('again1').hidden=!!d||won||!save.run.lv;ask();
+  life(!ok&&!d);G.won=won;$('tomenu').hidden=d&&ok;$('again1').hidden=!!d||won||!save.run.lv;ask();
   shop();show();$('next').focus({preventScroll:true});$('end').scrollTop=0}
+/* the last chance: pay to stay at this level. Without it you go back to the checkpoint */
+function life(on){const b=$('life'),o=on&&G.old;b.hidden=!o;if(!o)return;const no=o.cost-save.coins;b.disabled=no>0;b.innerHTML=`<span>1 more try<small>${no>0?`You need ${no} more`:`Stay at level ${o.lv+1}`}</small></span><b><i class="coin"></i>${o.cost}</b>`;$('d1').hidden=true}
+function buyLife(){const o=G.old;if(!o||G.mode!=='end'||save.coins<o.cost)return;save.coins-=o.cost;const{cost,...q}=o;save.run={...q,tries:1,more:(o.more|0)+1};G.old=null;keep();play('ding');$('life').hidden=true;$('next').textContent='Try again';const t=$('sum').querySelector('.tries');if(t)t.innerHTML='<i class="on"></i><b>1 try left</b>';$('d1').hidden=false;kit('d1');shop();ask();$('next').focus({preventScroll:true})}
 function menu(){const d=daily(),did=save.day===today(),k=save.day>=today()-1?save.st.streak||0:0;
   const q=save.run;$('where').innerHTML=save.st.games?path(q.lv+1,q.lv)+`<div class="tot"><b>${save.top}</b> best score<span>Furthest: level ${save.far}</span></div>`:'';if(G.again)$('where').insertAdjacentHTML('afterbegin','<p class="back">Welcome back! You start again from level 1. Your coins are safe.</p>');if(q.lv)G.again=false;
   $('play').textContent=q.lv?`Play level ${q.lv+1}`:'Play';$('anew').hidden=!q.lv;ask();
@@ -1153,16 +1162,16 @@ const WARES=()=>UPS.filter(u=>u.k!=='hand'||TEST||save.hand||save.far>17);   // 
 const midLevel=()=>G.mode==='pause'&&!G.daily;
 function helpRow(h,long){
   const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,all=busy?most1(h):n+used,full=all>=most1(h)||noMore()||locked(h),short=costOf(h)-save.coins,price=`<i class="coin"></i><strong>${costOf(h)}</strong> `;
-  const line=locked(h)?`Opens at level ${h.at}`:!n&&!busy&&noMore()&&all<most1(h)?`You already have ${few()} helpers`:busy?`Helping: ${plural(hands,'hit')} left`:n&&full?price+'Added':full?'Used in this level':short>0&&!n?`${plural(short,'more coin')} needed`:price+h.tip;
+  const line=locked(h)?`Opens at level ${h.at}`:!n&&!busy&&noMore()&&all<most1(h)?`You already have ${plural(few(),'helper')}`:busy?`Helping: ${plural(hands,'hit')} left`:n&&full?price+'Added':full?'Used in this level':short>0&&!n?`${plural(short,'more coin')} needed`:price+h.tip;
   return`<div class="hr${n?' on':''}"><canvas width="124" height="148" aria-hidden="true"></canvas><div class="ht"><b>${h.name}</b><span>${line}</span></div><div class="step" role="group" aria-label="${h.name}"><button data-less="${h.k}" ${n?'':'disabled'} aria-label="Remove one ${h.one}, get ${costOf(h)} coins back"><i></i></button><span aria-label="${all} of ${most1(h)}">${all}/${most1(h)}</span><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one ${h.one} for ${costOf(h)} coins"><i class="plus"></i></button></div>${long?`<p>${locked(h)?`Opens at level ${h.at}. `:''}${late()?h.what.replace(/ You can add up to \d\./,''):h.what}</p>`:''}</div>`}
 const helpers=(e,long)=>{e.innerHTML=open().map(h=>helpRow(h,long)).join('');e.querySelectorAll('canvas').forEach((x,i)=>icon(ctx(x),open()[i].k))};
 /* the helper that would have saved the last try, if you can pay for it */
 function best(end){const w=end?G.why:G.bottles<4?'out':G.left<10?'time':'';for(const k of{cat:['shield','fish','hand2'],out:['glass','fire'],time:['time','hand2','fire'],clear:['hand2','fire']}[w]||['fire','hand2']){const h=open().find(h=>h.k===k);if(h&&!locked(h)&&!noMore()&&!save.kit[k]&&save.coins>=costOf(h)&&!(midLevel()&&G.used[k]>=most1(h))&&!(k==='hand2'&&(midLevel()?G.hands:save.run.hands)>0))return k}return''}
 function tile(h,top){
   const n=save.kit[h.k],used=midLevel()?G.used[h.k]:0,hands=midLevel()?G.hands:save.run.hands|0,busy=h.k==='hand2'&&hands>0&&!n,lock=locked(h),max3=!n&&!used&&!busy&&!lock&&noMore(),full=busy||lock||n+used>=most1(h)||noMore(),short=costOf(h)-save.coins;
-  return`<div class="tile${n?' on':''}${top?' top':''}${!n&&(full||short>0)?' off':''}">${top?'<em>Try this!</em>':n?`<em>${n>1?n+' added':'Added'}</em>`:''}<canvas width="124" height="148" aria-hidden="true"></canvas><b>${h.name}</b><span>${busy?plural(hands,'hit'):lock?`Level ${h.at}`:open().length>4?SHORT[h.k]:h.tip}</span>${n?`<div class="two"><button data-less="${h.k}" aria-label="Remove one ${h.one}, get ${costOf(h)} coins back"><i></i></button><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one more ${h.one} for ${costOf(h)} coins"><i class="plus"></i></button></div>`:`<button class="buy" data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="${lock?`${h.name} opens at level ${h.at}`:max3?`You already have ${few()} helpers`:full?h.name+' is already in use':short>0?`${h.name}: you need ${plural(short,'more coin')}`:`Add one ${h.one} for ${costOf(h)} coins`}">${full?busy?'In use':lock?'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="10.5" width="16" height="11" rx="3" fill="currentColor"/></svg>':max3?`Max ${few()}`:'Used':`<i class="coin"></i>${costOf(h)}`}</button>`}</div>`}
+  return`<div class="tile${n?' on':''}${top?' top':''}${!n&&(full||short>0)?' off':''}">${top?'<em>Try this!</em>':n?`<em>${n>1?n+' added':'Added'}</em>`:''}<canvas width="124" height="148" aria-hidden="true"></canvas><b>${h.name}</b><span>${busy?plural(hands,'hit'):lock?`Level ${h.at}`:open().length>4?SHORT[h.k]:h.tip}</span>${n?`<div class="two"><button data-less="${h.k}" aria-label="Remove one ${h.one}, get ${costOf(h)} coins back"><i></i></button><button data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="Add one more ${h.one} for ${costOf(h)} coins"><i class="plus"></i></button></div>`:`<button class="buy" data-more="${h.k}" ${full||short>0?'disabled':''} aria-label="${lock?`${h.name} opens at level ${h.at}`:max3?`You already have ${plural(few(),'helper')}`:full?h.name+' is already in use':short>0?`${h.name}: you need ${plural(short,'more coin')}`:`Add one ${h.one} for ${costOf(h)} coins`}">${full?busy?'In use':lock?'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="10.5" width="16" height="11" rx="3" fill="currentColor"/></svg>':max3?`Max ${few()}`:'Used':`<i class="coin"></i>${costOf(h)}`}</button>`}</div>`}
 function kit(id){const e=$(id);e.hidden=!!G.daily;if(G.daily)return;const end=id==='d1',H=open(),t=best(end);e.classList.toggle('many',H.length>4);$('end').classList.toggle('many',H.length>4);
-  e.innerHTML=`<div class="khead"><b>${late()?`Pick ${few()} helpers: ${Math.min(few(),picked())} of ${few()}`:end?`Get help for level ${save.run.lv+1}`:'Get help now'}</b></div><div class="purse"><span>Your coins</span><strong><i class="coin"></i>${save.coins}</strong><div>${end&&G.added?`<em>+${G.added} won</em>`:''}${using()?`<em class="out">${using()} spent</em>`:''}</div></div><div class="tiles">${H.map(h=>tile(h,h.k===t)).join('')}</div>`;e.querySelectorAll('canvas').forEach((x,i)=>icon(ctx(x),H[i].k))}
+  e.innerHTML=`<div class="khead"><b>${late()?`Pick ${plural(few(),'helper')}: ${Math.min(few(),picked())} of ${few()}`:end?`Get help for level ${save.run.lv+1}`:'Get help now'}</b></div><div class="purse"><span>Your coins</span><strong><i class="coin"></i>${save.coins}</strong><div>${end&&G.added?`<em>+${G.added} won</em>`:''}${using()?`<em class="out">${using()} spent</em>`:''}</div></div><div class="tiles">${H.map(h=>tile(h,h.k===t)).join('')}</div>`;e.querySelectorAll('canvas').forEach((x,i)=>icon(ctx(x),H[i].k))}
 /* plus and minus: coins move at once, and the helper itself starts with the level (or when you continue after a pause) */
 function change(k,d){const h=HELPERS.find(h=>h.k===k),n=save.kit[k];if(d<0?!n:locked(h)||noMore()||save.coins<costOf(h)||n+(midLevel()?G.used[k]:0)>=most1(h))return;
   save.kit[k]+=d;save.coins-=d*costOf(h);keep();shop();kit('d1');kit('d2');wake();play(d>0?'ding':'tock')}
@@ -1439,7 +1448,7 @@ $('play').onclick=()=>{wake();cont()};$('anew').onclick=e=>{if(ask(e.currentTarg
 const ear=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${save.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9q2 3 0 6M20 6q4 6 0 12"/>'}</svg>`;$('mute').setAttribute('aria-pressed',save.mute)};
 for(const n of['pointerdown','click'])$('frz').addEventListener(n,e=>{e.preventDefault();e.stopPropagation();freeze()});
 $('mute').onclick=()=>{save.mute=!save.mute;keep();ear()};ear();
-$('again1').onclick=e=>{if(ask(e.currentTarget)){wake();newGame()}};
+$('life').onclick=()=>{wake();buyLife()};$('again1').onclick=e=>{if(ask(e.currentTarget)){wake();newGame()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-buy],[data-more],[data-less]');if(!b||b.disabled)return;const{buy:u,more:m,less:l}=b.dataset,box=b.closest('.veil');u?buy(u):change(m||l,m?1:-1);
   const q=(u?[`[data-buy=${u}]`]:m?[`[data-more=${m}]`,`[data-less=${m}]`]:[`[data-less=${l}]`,`[data-more=${l}]`]).map(i=>box.querySelector(i)).find(i=>i&&!i.disabled);q&&q.focus({preventScroll:true})});
 for(const b of document.querySelectorAll('[data-shop]'))b.onclick=()=>{G.shop='store';$('told').textContent='';shop();show();$('list').scrollTop=0;listBar()};
@@ -1466,7 +1475,7 @@ addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener
 paint();level(0);G.aim={x:W/2,y:330};guide();logo();menu();document.fonts&&document.fonts.load('400 74px "Lilita One"').catch(()=>{}).then(()=>document.fonts.ready).then(()=>{guide();shop();logo()});show();requestAnimationFrame(loop);
 }
 </script>
-<script>(()=>{const V='710de1805e';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
+<script>(()=>{const V='c1095db753';let next='';const free=()=>!window.fizzy||fizzy.mode==='start'||fizzy.mode==='end';
 const go=()=>{if(!next||!free())return;const u=new URL(location.href);if(u.searchParams.get('v')===next)return;u.searchParams.set('v',next);location.replace(u)};
 const ask=()=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();next=/^[0-9a-f]{10}$/.test(t)&&t!==V?t:'';go()}).catch(()=>{});
 if(location.protocol!=='file:'){ask();addEventListener('pageshow',e=>e.persisted&&ask());document.addEventListener('visibilitychange',()=>document.hidden||ask());setInterval(ask,300000);setInterval(go,5000)}})()</script>
